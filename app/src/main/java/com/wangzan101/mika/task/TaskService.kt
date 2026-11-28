@@ -659,6 +659,7 @@ class TaskService : Service() {
             is TaskState.Held -> when {
                 state.reason == TaskGate.LOCKED -> tr(R.string.task_wait_unlock) to tr(R.string.task_wait_unlock_body)
                 state.reason.queued -> tr(R.string.chat_queued) to state.reason.why
+                state.reason.waitingSeat -> tr(R.string.task_running) to state.reason.why
                 state.reason.resumable -> tr(R.string.chat_paused) to state.reason.why
                 else -> tr(R.string.chat_waiting_for_you) to state.reason.why
             }

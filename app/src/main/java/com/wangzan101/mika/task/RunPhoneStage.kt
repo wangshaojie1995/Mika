@@ -109,7 +109,7 @@ private suspend fun TaskRun.takePhoneSeat() {
     service.center.seats.take(key) { holders ->
         val holderConv = holders.firstOrNull()?.let { service.center.byKey(it) }?.conversationId
         val title = holderConv?.let { ConversationStore.shared(service).title(it) }
-        val held = TaskState.Held(GateReason.queued(seatWaitCopy(title)).copy(ref = holderConv))
+        val held = TaskState.Held(GateReason.waitingSeat(seatWaitCopy(title), holderConv))
         waiting = held
         publish(held)
     }

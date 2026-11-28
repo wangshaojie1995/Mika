@@ -60,7 +60,7 @@ internal object ChatReduce {
             ConfirmationCopy.title(s.request), ConfirmationCopy.detail(s.request, appLabel(s.request.app)),
             ConfirmationNotifier.requestKey(s),
         )
-        is TaskState.Held -> if (s.reason == TaskGate.LOCKED || s.reason.queued) null else ExchangeStatus.Paused(s.reason.why, s.reason.resumable)
+        is TaskState.Held -> if (s.reason == TaskGate.LOCKED || s.reason.queued || s.reason.waitingSeat) null else ExchangeStatus.Paused(s.reason.why, s.reason.resumable)
         else -> null
     }
 
@@ -79,8 +79,11 @@ internal object ChatReduce {
                 notes = if (s.step > 0 && said != null) ex.notes + (s.step to said) else ex.notes,
             )
         }
-        // 等能力的前置条件:锁屏时自动继续;排队等开始;其余能点继续的才给继续
-        is TaskState.Held -> ex.copy(
+        // 等手机座位:仍在干活,那一行写在等谁
+        is TaskState.Held -> if (s.reason.waitingSeat) {
+            ex.copy(status = ExchangeStatus.Working, waitingForModel = false, draft = null, line = s.reason.why)
+        } else ex.copy(
+            // 等能力的前置条件:锁屏时自动继续;排队等开始;其余能点继续的才给继续
             status = when {
                 s.reason == TaskGate.LOCKED -> ExchangeStatus.WaitingUnlock
                 s.reason.queued -> ExchangeStatus.Queued(s.reason.why)

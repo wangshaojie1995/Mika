@@ -41,9 +41,9 @@ class KeepAwake(
         if (closed) return
         when (state) {
             is TaskState.Running -> hold()
-            // 排在别的任务后面等虚拟屏:还在干活、不用你处理,照样持有;
+            // 排在别的任务后面等虚拟屏、等手机座位:还在干活、不用你处理,照样持有;
             // 宽限后放开的话,那个任务一结束、放开它那份,屏幕就可能当场熄掉,接着建屏开干时只能等解锁
-            is TaskState.Held -> if (state.reason.queued) hold() else releaseLater()
+            is TaskState.Held -> if (state.reason.queued || state.reason.waitingSeat) hold() else releaseLater()
             TaskState.Idle, is TaskState.Succeeded, is TaskState.Failed, TaskState.Cancelled -> if (keepThroughEnd) hold() else release()
             else -> releaseLater()
         }
