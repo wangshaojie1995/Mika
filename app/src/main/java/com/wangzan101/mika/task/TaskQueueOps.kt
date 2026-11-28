@@ -16,7 +16,6 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch
 import com.wangzan101.mika.task.TaskService.Companion.nextResultId
 import com.wangzan101.mika.task.TaskService.Companion.notifyDelivery
-import com.wangzan101.mika.task.TaskService.Companion.ID_RESULT
 import com.wangzan101.mika.task.TaskService.Companion.start
 
 // 任务服务:并发名额、追问排队与渠道回执
@@ -26,7 +25,7 @@ internal fun TaskService.localDeliveryChannel(scheduled: Boolean) = LocalChannel
         SendOutcome.Delivered
     } else {
         val run = center.byConversation(delivery.threadId)
-        val resultId = if (delivery is Delivery.Result && run?.parallel == false) ID_RESULT else nextResultId()
+        val resultId = nextResultId()
         val own = delivery !is Delivery.Result ||
             ownResultNotice(delivery, run?.key, run?.state?.value ?: TaskState.Idle, (application as MikaApp).deskReportsEnding)
         notifyDelivery(this, delivery, resultId, scheduled, ownResult = own)

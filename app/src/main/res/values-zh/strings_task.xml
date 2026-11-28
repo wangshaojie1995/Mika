@@ -29,6 +29,8 @@
     <string name="fail_model_untested">主模型在 %1$s 还没测试通过。去设置 › 模型 › %1$s 点「重新测试」查一下它能不能用。</string>
     <string name="fail_no_web">设备没有可用的网页能力，条件检查无法运行</string>
     <string name="task_waiting_display">排队中:等另一个任务做完再开始</string>
+    <string name="task_waiting_seat">等「%1$s」用完手机</string>
+    <string name="task_waiting_seat_other">等另一个任务用完手机</string>
     <string name="task_no_phone_helper">手机操作还没准备好:请在 Mika 里完成「设置手机操作」。网页和文件类的事不受影响。</string>
     <string name="task_no_a11y">Mika 的无障碍服务没有开启:请在系统设置的无障碍里打开 Mika。</string>
     <string name="task_a11y_not_running">Mika 的无障碍服务已开启，但安卓还没有连接它。请在系统设置的无障碍里将 Mika 关闭后重新开启；如果安卓阻止开启，请先在 Mika 的应用信息里允许受限制的设置。</string>

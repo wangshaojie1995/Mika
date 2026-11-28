@@ -87,7 +87,7 @@ class TaskService : Service() {
             resolveWorkspace = wsOf,
             seatCount = { seatLimit().max },
         ) { c, g ->
-            TaskRun(c, g, this, scope, freeSlot(), true)
+            TaskRun(c, g, this, scope, freeSlot())
         }
     }
     internal val outbox get() = (application as com.wangzan101.mika.MikaApp).outbox
@@ -331,7 +331,7 @@ class TaskService : Service() {
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             .apply { if (threadId != null) setIdentifier(threadId).putExtra(MainActivity.EXTRA_OPEN_CONVERSATION, threadId) }
 
-        /** 并行时结果通知的下一个编号(循环使用)。 */
+        /** 结果通知的下一个编号(循环使用)。 */
         internal fun nextResultId() = ID_RESULT_FIRST + resultCount.getAndIncrement() % RESULT_IDS
 
         /**
@@ -423,7 +423,6 @@ class TaskService : Service() {
             CHANNEL_ATTENTION to NotificationManager.IMPORTANCE_HIGH,
         )
         internal const val ID_PROGRESS = 1
-        internal const val ID_RESULT = 2
         internal const val ID_ATTENTION = 3
         /** 留在后台的那一页的常驻通知(全局只有一页,不分槽位)。 */
         internal const val ID_KEPT = 4
