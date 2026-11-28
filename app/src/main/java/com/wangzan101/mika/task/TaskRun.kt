@@ -685,6 +685,9 @@ class TaskRun(
         phone = null
         // 屏释放后、对外报结束前清掉:界面看到任务结束时已经没有屏了
         runState._displayId.value = -1
+        // 屏放了座位一起放(onEnded 里还会再放一次,重复放无害):不然两个用手机的任务同时收尾,
+        // 各自回锁时都看见对方还占着座位而都等,手机就一直不回锁
+        service.center.seats.release(key)
         runState._pipInput.value = null
         runState._pipSoundOn.value = false
         runState._appShown.value = false

@@ -101,6 +101,23 @@ class TaskRegistryTest {
         assertEquals(emptyList<String>(), center.seats.waiting())
     }
 
+    // 两个用手机的任务同时收尾:各自先放座位再判断回锁,后判断的那个不会因为前一个还没走完 onEnded 而等
+    @Test fun runsEndingTogetherSeeNoPhoneUsersAfterReleasingSeats() = runTest {
+        val registry = TaskRegistry({ limit }, { it.conversationId }, { it.key }, seatCount = { 2 }) { c, g -> Run(c, g) }
+        val a = (registry.tryStart("a", "一") as StartResult.Started).run
+        val b = (registry.tryStart("b", "二") as StartResult.Started).run
+        registry.seats.take(a.key) {}
+        registry.seats.take(b.key) {}
+        registry.seats.release(a.key)
+        assertEquals(listOf(b), registry.phoneUsers(ignore = a))
+        registry.seats.release(b.key)
+        assertEquals(emptyList<Run>(), registry.phoneUsers(ignore = b))
+        // onEnded 再放一次无害
+        registry.onEnded(a)
+        registry.onEnded(b)
+        assertEquals(emptyList<String>(), registry.seats.holders())
+    }
+
     // 两个任务同时要开同一个 App:先占到的那个才能开,另一个拿到「别的任务在用」
     @Test fun sameAppReservedByFirstRun() {
         val a = (registry.tryStart("a", "一") as StartResult.Started).run
