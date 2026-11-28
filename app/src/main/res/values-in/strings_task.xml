@@ -3,8 +3,8 @@
     <string name="notif_channel_prepare">Penyiapan latar belakang</string>
     <string name="notif_preparing">Mika sedang bersiap</string>
     <string name="notif_result_title">Hasil tugas Mika</string>
-    <string name="parallel_needs_14">Menjalankan beberapa tugas sekaligus memerlukan Android 14 atau lebih baru</string>
-    <string name="parallel_low_ram">Ponsel ini memorinya kecil, jadi satu tugas berjalan sekaligus</string>
+    <string name="parallel_needs_14">Mengoperasikan ponsel untuk beberapa tugas sekaligus memerlukan Android 14 atau lebih baru</string>
+    <string name="parallel_low_ram">Ponsel ini memorinya kecil, jadi hanya satu aplikasi yang dioperasikan sekaligus</string>
     <string name="skill_suspended">Keterampilan ini belakangan tidak berhasil, jadi dijeda: %1$s</string>
     <string name="skill_verified">Keterampilan berhasil, kini dipakai secara rutin: %1$s</string>
     <string name="skill_learned">Mika mempelajari keterampilan: %1$s</string>

@@ -81,7 +81,7 @@
 `TaskCenter`(`app/task/TaskRegistry.kt`,由 `TaskService` 持有)管运行的启动、排队与收尾:
 
 - 每个对话同时只有一个 Run。同一对话里任务进行中用户又发消息，默认作为插话交给正在跑的 Run（`TaskService.begin`）；用户也可以在输入框上选「排队」，这句会进这个对话的持久队列（`FollowUpQueue`），当前任务结束后成为下一件。
-- 不同对话的任务可以并行,上限见 §8;超过上限的进先进先出队列,有 Run 结束时依次补上(跳过对话里已有 Run 的)。并行开关关着(默认)时,任务进行中界面不能切换对话(`ChatViewModel.canSwitch`、侧栏 `ChatDrawer` 里别的对话不可点并有提示),交给服务的另一个对话的任务(对话页、悬浮胶囊、浏览器页、定时、电脑)一律进队列,不丢(`TaskService.begin`)。对话页先等服务空下来再交(这时那条消息下面写「等前一个任务做完再开始」,`ChatViewModel.begin`),防的是同一个对话里上一个任务还在收尾时,新的一句被当成插话;查完到交到之间别处先开始了一个任务,它照样排上,那个任务收尾后开始。这时点停止只停这个对话的任务(`TaskActions.cancelIn`),不碰正在跑的那个。
+- 不同对话的任务可以同时进行。任务总数有一个宽的常量上限(`TaskCapacity`:一般 4 个,低内存设备 2 个),只防一下子开太多;超过的进先进先出队列,有 Run 结束时依次补上(跳过对话里已有 Run 的)。真正受限的只有操作手机:同时操作手机的任务数由手机座位决定,见 §8。聊天页一律按对话跟进任务:任务进行中照样能切换、查看别的对话、新建对话,交给服务的另一个对话的任务(对话页、悬浮胶囊、浏览器页、定时、电脑)直接开始或进队列,不丢(`TaskService.begin`)。点停止只停这个对话的任务(`TaskActions.cancelIn`),不碰别的对话正在跑的那个。
 - 定时任务到点时,如果原对话正有任务在跑,就在这个对话里排队等它结束(`queueInConversation`),不当成插话,也不丢。
 - 运行状态写进 `runs-v3.json`(`app/task/FileRunStateStore.kt`,原子替换写入)。
 - `app/task/TaskCenterState.kt` 只是界面要显示的状态(运行列表、并行上限、插话状态等)。
@@ -349,7 +349,7 @@ The MCP client passes each connected server's `instructions` to the model as bou
 
 ## 8. 并行
 
-不同对话的任务可以同时进行,每个任务一块虚拟屏(`app/task/ParallelCapability.kt`):需要安卓 14 及以上、打开速度开关「不同对话同时进行」(默认关),上限 1–3(默认 2);低内存设备或第二块屏建失败过时只允许 1 个。真正独占的是同一个 App、主屏接管和剪贴板,由 `ResourceScheduler`(`app/task/ResourceScheduler.kt`)统一协调:同一个 App 同时只归一个任务,接管排队,剪贴板加锁,网页标签页有总预算。
+不同对话的任务可以同时进行;操作 App 的任务各用一块虚拟屏,占一个手机座位(`app/task/PhoneSeats.kt`,登记处持有),只聊天、查网页、用沙箱的任务不占。座位数由 `ParallelCapability.detect`(`app/task/ParallelCapability.kt`)按设备和设置 › 任务运行 ›「同时操作手机的任务」(所有版本都有,1–3,默认 2)决定:安卓 14 以下或低内存设备只有 1 个。任务第一次要接手机时取座位,一直留到任务收尾(等用户回答、等接手时不放);没座位时先等先得、不设超时,状态写「等「某对话」用完手机」,可取消、暂停。真正独占的是同一个 App、主屏接管和剪贴板,由 `ResourceScheduler`(`app/task/ResourceScheduler.kt`)统一协调:同一个 App 同时只归一个任务,接管排队,剪贴板加锁,网页标签页有总预算。
 
 **等别的任务放开 App**:打开一个正被另一个任务用着的 App 时,结果是 `app_in_use_by_other_task`,说明里告诉模型可以先做别的,或带上 `wait`(秒,1–180,`LaunchApp.MAX_WAIT_S`)再调一次 `phone_launch_app`。要不要等、等多久由模型按任务定,没有设置开关。带了 `wait` 又被占着时,工具经 `ScreenPort.awaitAppFree` 等:`AndroidScreen` 把「别的屏上没有它、占用登记里也没有别的任务占着」当作放开,交给 `ResourceScheduler.awaitApp`(经 `TaskCenter.awaitApp`)——它登记「谁在等哪个 App」,有任务放开 App(`releaseOwner`,任务结束时)当场叫醒等着的,别的屏上的 App 自己关掉没有通知,每秒再看一眼;放开了就再开一次,到时限仍被占着返回 `app_wait_timed_out`。开始等之前顺着「占着这个 App 的任务在等谁手里的 App」一路找,绕回自己就是互相等(两个、三个任务成圈都一样),当场不等、返回 `app_wait_would_deadlock`(查与登记在同一把锁里,两个任务同时开始等时后来的那个看得见先来的;先来的照样等着,后来的不等、做完收尾放掉手里的 App,先来的就等到了)。等的这段时间任务仍是 `Running`,进展是 `RunProgress.WaitingForApp`(对话页、通知、胶囊都写「等另一个任务用完某 App」),不是暂停,也不算「要你处理」;等完放回原来那句。这和对话页交给服务的任务排队(并行关着时,别处的任务先开始了,新任务排在它后面、收尾后开始,消息下面写「等前一个任务做完再开始」)是两层:那是整个任务排在别的任务后面才开始,一次只跑一个,不会争 App;这里是并行时已经在跑的任务中途等一个 App。
 

@@ -3,8 +3,8 @@
     <string name="notif_channel_prepare">آماده‌سازی در پس‌زمینه</string>
     <string name="notif_preparing">میکا در حال آماده شدن است</string>
     <string name="notif_result_title">نتیجهٔ کار میکا</string>
-    <string name="parallel_needs_14">اجرای هم‌زمان چند کار به اندروید ۱۴ یا جدیدتر نیاز دارد</string>
-    <string name="parallel_low_ram">حافظهٔ این گوشی کم است، بنابراین هر بار یک کار اجرا می‌شود</string>
+    <string name="parallel_needs_14">کار هم‌زمان با گوشی برای چند کار به اندروید ۱۴ یا جدیدتر نیاز دارد</string>
+    <string name="parallel_low_ram">حافظهٔ این گوشی کم است، بنابراین هر بار فقط با یک برنامه کار می‌شود</string>
     <string name="skill_suspended">این مهارت اخیراً درست کار نکرده است، بنابراین موقتاً متوقف شده است: %1$s</string>
     <string name="skill_verified">مهارت موفق بود و اکنون به‌طور معمول استفاده می‌شود: %1$s</string>
     <string name="skill_learned">میکا مهارتی یاد گرفت: %1$s</string>

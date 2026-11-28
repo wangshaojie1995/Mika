@@ -3,8 +3,8 @@
     <string name="notif_channel_prepare">Фоновая настройка</string>
     <string name="notif_preparing">Mika готовится к работе</string>
     <string name="notif_result_title">Результат задачи Mika</string>
-    <string name="parallel_needs_14">Для одновременного выполнения нескольких задач нужен Android 14 или новее</string>
-    <string name="parallel_low_ram">У этого телефона мало памяти, поэтому задачи выполняются по одной</string>
+    <string name="parallel_needs_14">Чтобы управлять телефоном для нескольких задач одновременно, нужен Android 14 или новее</string>
+    <string name="parallel_low_ram">У этого телефона мало памяти, поэтому приложения управляются по одному</string>
     <string name="skill_suspended">Этот навык в последнее время не срабатывал, поэтому он приостановлен: %1$s</string>
     <string name="skill_verified">Навык сработал и теперь используется постоянно: %1$s</string>
     <string name="skill_learned">Mika выучила навык: %1$s</string>

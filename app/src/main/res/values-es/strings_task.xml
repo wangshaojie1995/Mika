@@ -3,8 +3,8 @@
     <string name="notif_channel_prepare">Preparación en segundo plano</string>
     <string name="notif_preparing">Mika se está preparando</string>
     <string name="notif_result_title">Resultado de la tarea de Mika</string>
-    <string name="parallel_needs_14">Ejecutar varias tareas a la vez requiere Android 14 o posterior</string>
-    <string name="parallel_low_ram">Este teléfono tiene poca memoria, así que se ejecuta una tarea a la vez</string>
+    <string name="parallel_needs_14">Manejar el teléfono para varias tareas a la vez requiere Android 14 o posterior</string>
+    <string name="parallel_low_ram">Este teléfono tiene poca memoria, así que maneja una sola app a la vez</string>
     <string name="skill_suspended">Esta habilidad no ha funcionado bien últimamente, así que está en pausa: %1$s</string>
     <string name="skill_verified">La habilidad funcionó y ahora está en uso normal: %1$s</string>
     <string name="skill_learned">Mika aprendió una habilidad: %1$s</string>

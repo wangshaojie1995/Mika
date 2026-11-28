@@ -3,8 +3,8 @@
     <string name="notif_channel_prepare">Thiết lập nền</string>
     <string name="notif_preparing">Mika đang chuẩn bị</string>
     <string name="notif_result_title">Kết quả tác vụ của Mika</string>
-    <string name="parallel_needs_14">Chạy nhiều tác vụ cùng lúc cần Android 14 trở lên</string>
-    <string name="parallel_low_ram">Điện thoại này có ít bộ nhớ, nên mỗi lần chỉ chạy một tác vụ</string>
+    <string name="parallel_needs_14">Thao tác điện thoại cho nhiều tác vụ cùng lúc cần Android 14 trở lên</string>
+    <string name="parallel_low_ram">Điện thoại này có ít bộ nhớ, nên mỗi lần chỉ thao tác một ứng dụng</string>
     <string name="skill_suspended">Kỹ năng này gần đây không hoạt động tốt, nên đã bị tạm dừng: %1$s</string>
     <string name="skill_verified">Kỹ năng đã hoạt động, nay được dùng thường xuyên: %1$s</string>
     <string name="skill_learned">Mika đã học một kỹ năng: %1$s</string>

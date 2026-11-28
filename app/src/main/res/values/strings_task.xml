@@ -3,8 +3,8 @@
     <string name="notif_channel_prepare">Background setup</string>
     <string name="notif_preparing">Mika is getting ready</string>
     <string name="notif_result_title">Mika task result</string>
-    <string name="parallel_needs_14">Running several tasks at once needs Android 14 or later</string>
-    <string name="parallel_low_ram">This phone has little memory, so one task runs at a time</string>
+    <string name="parallel_needs_14">Operating the phone for several tasks at once needs Android 14 or later</string>
+    <string name="parallel_low_ram">This phone has little memory, so it operates one app at a time</string>
     <string name="skill_suspended">This skill hasn’t been working lately, so it’s paused: %1$s</string>
     <string name="skill_verified">Skill worked, now in regular use: %1$s</string>
     <string name="skill_learned">Mika learned a skill: %1$s</string>
