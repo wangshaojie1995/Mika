@@ -3,7 +3,6 @@
     <string name="notif_channel_prepare">背景準備</string>
     <string name="notif_preparing">Mika 正在準備</string>
     <string name="notif_result_title">Mika 任務結果</string>
-    <string name="parallel_second_display_failed">第二塊虛擬螢幕沒能建起來,這次執行期間一次只進行一個任務</string>
     <string name="parallel_needs_14">Android 14 以上才支援同時進行多個任務</string>
     <string name="parallel_low_ram">這臺手機記憶體較小,一次只進行一個任務</string>
     <string name="skill_suspended">這項技能最近不靈,先停用了:%1$s</string>

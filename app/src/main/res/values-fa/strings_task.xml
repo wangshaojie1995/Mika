@@ -3,7 +3,6 @@
     <string name="notif_channel_prepare">آماده‌سازی در پس‌زمینه</string>
     <string name="notif_preparing">میکا در حال آماده شدن است</string>
     <string name="notif_result_title">نتیجهٔ کار میکا</string>
-    <string name="parallel_second_display_failed">ساخت صفحهٔ مجازی دوم ممکن نشد، بنابراین فعلاً هر بار فقط یک کار اجرا می‌شود</string>
     <string name="parallel_needs_14">اجرای هم‌زمان چند کار به اندروید ۱۴ یا جدیدتر نیاز دارد</string>
     <string name="parallel_low_ram">حافظهٔ این گوشی کم است، بنابراین هر بار یک کار اجرا می‌شود</string>
     <string name="skill_suspended">این مهارت اخیراً درست کار نکرده است، بنابراین موقتاً متوقف شده است: %1$s</string>

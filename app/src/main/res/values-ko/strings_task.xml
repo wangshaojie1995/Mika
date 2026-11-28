@@ -3,7 +3,6 @@
     <string name="notif_channel_prepare">백그라운드 준비</string>
     <string name="notif_preparing">Mika가 준비 중이에요</string>
     <string name="notif_result_title">Mika 작업 결과</string>
-    <string name="parallel_second_display_failed">두 번째 가상 화면을 만들지 못해서 지금은 작업을 하나씩만 실행해요</string>
     <string name="parallel_needs_14">여러 작업을 동시에 실행하려면 Android 14 이상이 필요해요</string>
     <string name="parallel_low_ram">이 휴대전화는 메모리가 적어서 작업을 하나씩 실행해요</string>
     <string name="skill_suspended">이 스킬이 최근에 잘 동작하지 않아서 일시 중지했어요: %1$s</string>

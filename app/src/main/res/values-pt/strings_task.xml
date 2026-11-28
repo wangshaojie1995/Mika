@@ -3,7 +3,6 @@
     <string name="notif_channel_prepare">Preparação em segundo plano</string>
     <string name="notif_preparing">O Mika está se preparando</string>
     <string name="notif_result_title">Resultado da tarefa do Mika</string>
-    <string name="parallel_second_display_failed">Não foi possível criar uma segunda tela virtual, então por enquanto só uma tarefa roda por vez</string>
     <string name="parallel_needs_14">Executar várias tarefas ao mesmo tempo exige Android 14 ou superior</string>
     <string name="parallel_low_ram">Este celular tem pouca memória, então uma tarefa roda por vez</string>
     <string name="skill_suspended">Esta habilidade não tem funcionado bem ultimamente, então foi pausada: %1$s</string>

@@ -80,13 +80,9 @@ class TaskCenterState {
     fun run(conversationId: String): TaskRun? = _runs.value.firstOrNull { it.conversationId == conversationId }
     fun show(conversationId: String) { run(conversationId)?.show() }
 
-    @Volatile var secondDisplayFailed = false
+    /** 此刻的手机座位数(同时操作手机的任务数),登记处每次现读座位数时写入。 */
     val _parallelLimit = MutableStateFlow(ParallelLimit(1, null))
     val parallelLimit: StateFlow<ParallelLimit> = _parallelLimit.asStateFlow()
-    fun markSecondDisplayFailed() {
-        secondDisplayFailed = true
-        _parallelLimit.value = ParallelLimit(1, ParallelCapability.SECOND_DISPLAY_FAILED)
-    }
 
     val _state = MutableStateFlow<TaskState>(TaskState.Idle)
     val state: StateFlow<TaskState> = _state.asStateFlow()
