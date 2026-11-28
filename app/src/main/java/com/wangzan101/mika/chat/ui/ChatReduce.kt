@@ -64,7 +64,10 @@ internal object ChatReduce {
         else -> null
     }
 
-    internal fun state(ex: Exchange, s: TaskState, appLabel: (String) -> String): Exchange = when (s) {
+    internal fun state(ex: Exchange, s: TaskState, appLabel: (String) -> String): Exchange =
+        stateOf(ex, s, appLabel).let { if (s is TaskState.Held && s.reason.waitingSeat) it else it.copy(seatHolder = null) }
+
+    private fun stateOf(ex: Exchange, s: TaskState, appLabel: (String) -> String): Exchange = when (s) {
         TaskState.Idle -> ex
         is TaskState.Running -> {
             val goals = (s.progress as? RunProgress.Task)?.goals
@@ -81,7 +84,7 @@ internal object ChatReduce {
         }
         // 等手机座位:仍在干活,那一行写在等谁
         is TaskState.Held -> if (s.reason.waitingSeat) {
-            ex.copy(status = ExchangeStatus.Working, waitingForModel = false, draft = null, line = s.reason.why)
+            ex.copy(status = ExchangeStatus.Working, waitingForModel = false, draft = null, line = s.reason.why, seatHolder = s.reason.ref)
         } else ex.copy(
             // 等能力的前置条件:锁屏时自动继续;排队等开始;其余能点继续的才给继续
             status = when {
