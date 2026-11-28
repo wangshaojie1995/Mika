@@ -12,7 +12,7 @@
 ## 现在的样子（读代码确认过）
 
 - 手机是用到才接的：任务开始不连手机，第一次要操作 App 时才连内置助手、建虚拟屏（`task/RunPhoneStage.kt` 的 `LazyPhoneScreen` / `LazyAgentDisplay`）。不碰手机的任务从头到尾不建屏。
-- 手机层已有资源级的等待和互斥：第二块屏建失败时任务进 `Held(queued(WAITING_DISPLAY))`，等别的屏放掉再建；同一个 App 两个任务不能同时开（`TaskRegistry.reserve`）；剪贴板锁、主屏接管队列（`TaskResources`）。
+- 手机层已有资源级的等待和互斥：第二块屏建失败时任务进 `Held(queued(WAITING_DISPLAY))`，等别的屏放掉再建；同一个 App 两个任务不能同时开（`TaskRegistry.reserve`）；剪贴板锁、主屏接管队列（`ResourceScheduler`）。
 - 两道「按任务算」的闸：
   1. 登记处名额：`TaskRegistry.tryStart` 里 `running.size < limit().max`；`TaskService.limit()` 在开关 `parallelTasks` 关着时恒为 1。开关只在调试版、性能版的开发者选项里能开。
   2. 聊天页串行模式：`ChatSession.parallel()` 为假时，`ChatViewModel` 把服务的任务状态不分对话直接套在当前页上（`taskState.collect { … live.onState(s) }`），所以忙碌时只能锁住切换和新建（`canSwitch()`）。开了并行时走的是按对话跟进的路径（`shownTask` + `ChatLiveFollow.follow/unpark/parkLive`），切走、切回、新建都支持。
