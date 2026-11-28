@@ -593,6 +593,7 @@ fun ChatScreen(
             deskTasks = ui.deskTasks,
             onStopTask = vm::cancelDeskTask,
             onTaskDetail = openDeskTask,
+            onTaskJump = vm::openConversation,
         )
 
         val pipOccupiesCorner = !screenDocked && pip.visible && pip.mode != PipMode.Done
