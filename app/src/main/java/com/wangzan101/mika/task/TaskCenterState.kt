@@ -80,7 +80,7 @@ class TaskCenterState {
     fun run(conversationId: String): TaskRun? = _runs.value.firstOrNull { it.conversationId == conversationId }
     fun show(conversationId: String) { run(conversationId)?.show() }
 
-    /** 此刻的手机座位数(同时操作手机的任务数),登记处每次现读座位数时写入。 */
+    /** 任务总数上限(不是手机座位数),任务服务每次决定开始还是排队时写入;前台据此预判派出的活开始还是排队。 */
     val _parallelLimit = MutableStateFlow(ParallelLimit(1, null))
     val parallelLimit: StateFlow<ParallelLimit> = _parallelLimit.asStateFlow()
 

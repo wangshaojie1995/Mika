@@ -45,16 +45,19 @@ internal fun ownResultNotice(
     deskReportsEnding: (runKey: String, end: TaskState) -> Boolean,
 ): Boolean = delivery.restored || runKey == null || !deskReportsEnding(runKey, end)
 
-/** 任务总数上限:宽的常量(见 [TaskCapacity]),同时操作手机的任务数由 [seatLimit] 管。 */
-internal fun TaskService.limit(): ParallelLimit = ParallelLimit(TaskCapacity.max(lowRam), null)
+/**
+ * 任务总数上限:宽的常量(见 [TaskCapacity]),同时操作手机的任务数由 [seatLimit] 管。
+ * 每次决定开始还是排队时发布到 [TaskCenterState.parallelLimit],前台按同一个数预判。
+ */
+internal fun TaskService.limit(): ParallelLimit =
+    ParallelLimit(TaskCapacity.max(lowRam), null).also { taskState._parallelLimit.value = it }
 
 /**
- * 手机座位数,顺手写给设置页看。在座位和登记处的锁里调用:只读内存里的设置和开服务时记下的 [TaskService.lowRam],
+ * 手机座位数。在座位和登记处的锁里调用:只读内存里的设置和开服务时记下的 [TaskService.lowRam],
  * 不做阻塞读写、不拿别的锁。
  */
 internal fun TaskService.seatLimit(): ParallelLimit =
     ParallelCapability.detect(Build.VERSION.SDK_INT, lowRam, FeatureFlags.get(this).parallelMax())
-        .also { taskState._parallelLimit.value = it }
 
 /** 登记处里没人用的最小槽位;只在登记处的锁内调用。 */
 internal fun TaskService.freeSlot(): Int {
