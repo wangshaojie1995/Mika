@@ -28,6 +28,11 @@
     <string name="tool_view_image">Xem hình ảnh</string>
     <string name="tool_write_file">Ghi tệp</string>
     <string name="tool_search_files">Tìm kiếm tệp</string>
+    <string name="tool_edit_file">Sửa tệp</string>
+    <string name="tool_list_files">Liệt kê tệp</string>
+    <string name="tool_job_status">Kiểm tra lệnh chạy nền</string>
+    <string name="tool_job_output">Đọc kết quả chạy nền</string>
+    <string name="tool_job_stop">Dừng lệnh chạy nền</string>
     <string name="tool_export_file">Xuất tệp</string>
     <string name="tool_open_page">Mở trang web</string>
     <string name="tool_switch_tab">Chuyển tab</string>
