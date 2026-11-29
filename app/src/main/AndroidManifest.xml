@@ -283,6 +283,36 @@
                 android:resource="@xml/accessibility_service" />
         </service>
 
+        <!-- 默认数字助理(app/assist/ 只放这三个入口,实现在 app/assistant/):系统只认 BIND_VOICE_INTERACTION 绑定;
+             RecognitionService 是成为可选助理的硬性要求,只是占位。全名不能改,系统设置里存着它们。 -->
+        <service
+            android:name=".assist.MikaVoiceInteractionService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_VOICE_INTERACTION">
+            <intent-filter>
+                <action android:name="android.service.voice.VoiceInteractionService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.voice_interaction"
+                android:resource="@xml/voice_interaction" />
+        </service>
+        <service
+            android:name=".assist.MikaVoiceSessionService"
+            android:exported="true"
+            android:permission="android.permission.BIND_VOICE_INTERACTION" />
+        <service
+            android:name=".assist.MikaRecognitionService"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.speech.RecognitionService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.speech"
+                android:resource="@xml/recognition_service" />
+        </service>
+
         <!-- 主动能力:默认停用,第一次打开功能时由 ProactiveRuntime 启用,系统「通知使用权」列表里才出现;
              之后关掉功能只解绑、不再停用(组件一停用系统就收回使用权)。
              exported=false 与 NotificationListenerService 文档里的清单示例一致(系统按 BIND_NOTIFICATION_LISTENER_SERVICE 绑定);
