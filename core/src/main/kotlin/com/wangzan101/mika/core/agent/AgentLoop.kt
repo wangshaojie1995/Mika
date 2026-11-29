@@ -459,6 +459,7 @@ class AgentLoop(
         private var note = ""
         private var emptyNudged = false
         private var progressOnlyTurns = 0
+        private var truncatedCallTurns = 0
         // 调过工具才有可核对的材料;交给用户付款和放行过对外动作一样,回答要另请核查
         private var acted = false
         private var paymentHandedOver = false
@@ -593,6 +594,15 @@ class AgentLoop(
             ))
 
             val first = calls.action
+            // 被输出上限截断的回复里带的调用,参数可能只写了一半:不执行,回截断错误让模型重来;连着三次就结束
+            if (first != null && reply.stopReason == StopReason.MaxTokens) {
+                recordReply(null)
+                emit(RunEvent.State(now(), ReplyCalls.TRUNCATED_CALL, first.name))
+                history += calls.truncated()
+                if (++truncatedCallTurns >= 3) return StopRules.noAnswer()
+                return null
+            }
+            truncatedCallTurns = 0
             return if (first == null) {
                 handleAnswer(step, calls, text, reply.stopReason, ::recordReply)
             } else {
