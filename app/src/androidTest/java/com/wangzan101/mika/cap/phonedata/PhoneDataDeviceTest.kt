@@ -82,6 +82,8 @@ class PhoneDataDeviceTest {
             assertTrue(back.toString(), back is ActionResult.Ok)
         } finally {
             agent.release()
+            // 设置留在用户屏上时,后面的测试在虚拟屏开设置会被当成「用户正在用」拒掉
+            DeviceSupport.sh("input keyevent KEYCODE_HOME")
         }
     }
 
