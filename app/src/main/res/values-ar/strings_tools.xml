@@ -28,6 +28,11 @@
     <string name="tool_view_image">عرض الصورة</string>
     <string name="tool_write_file">كتابة ملف</string>
     <string name="tool_search_files">البحث في الملفات</string>
+    <string name="tool_edit_file">تعديل الملف</string>
+    <string name="tool_list_files">عرض الملفات</string>
+    <string name="tool_job_status">التحقق من أمر الخلفية</string>
+    <string name="tool_job_output">قراءة مخرجات الخلفية</string>
+    <string name="tool_job_stop">إيقاف أمر الخلفية</string>
     <string name="tool_export_file">تصدير ملف</string>
     <string name="tool_open_page">فتح صفحة ويب</string>
     <string name="tool_switch_tab">تبديل علامة التبويب</string>

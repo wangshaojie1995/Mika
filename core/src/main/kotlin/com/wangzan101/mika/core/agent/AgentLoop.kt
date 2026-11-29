@@ -313,6 +313,7 @@ class AgentLoop(
             end = TaskState.Cancelled
             throw e
         } finally {
+            tools.taskEnded()
             emit(ended(end))
             inbox?.close()
         }

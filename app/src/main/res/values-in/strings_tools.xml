@@ -28,6 +28,11 @@
     <string name="tool_view_image">Lihat gambar</string>
     <string name="tool_write_file">Tulis berkas</string>
     <string name="tool_search_files">Cari berkas</string>
+    <string name="tool_edit_file">Edit berkas</string>
+    <string name="tool_list_files">Daftar berkas</string>
+    <string name="tool_job_status">Periksa perintah latar belakang</string>
+    <string name="tool_job_output">Baca keluaran latar belakang</string>
+    <string name="tool_job_stop">Hentikan perintah latar belakang</string>
     <string name="tool_export_file">Ekspor berkas</string>
     <string name="tool_open_page">Buka halaman web</string>
     <string name="tool_switch_tab">Ganti tab</string>

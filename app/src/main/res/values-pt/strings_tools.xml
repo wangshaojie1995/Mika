@@ -28,6 +28,11 @@
     <string name="tool_view_image">Ver imagem</string>
     <string name="tool_write_file">Gravar arquivo</string>
     <string name="tool_search_files">Buscar arquivos</string>
+    <string name="tool_edit_file">Editar arquivo</string>
+    <string name="tool_list_files">Listar arquivos</string>
+    <string name="tool_job_status">Ver comando em segundo plano</string>
+    <string name="tool_job_output">Ler saída em segundo plano</string>
+    <string name="tool_job_stop">Parar comando em segundo plano</string>
     <string name="tool_export_file">Exportar arquivo</string>
     <string name="tool_open_page">Abrir página da web</string>
     <string name="tool_switch_tab">Trocar de aba</string>

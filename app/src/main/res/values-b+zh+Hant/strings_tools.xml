@@ -28,6 +28,11 @@
     <string name="tool_view_image">看圖</string>
     <string name="tool_write_file">寫檔案</string>
     <string name="tool_search_files">搜尋檔案</string>
+    <string name="tool_edit_file">修改檔案</string>
+    <string name="tool_list_files">列出檔案</string>
+    <string name="tool_job_status">查看背景指令</string>
+    <string name="tool_job_output">讀取背景指令輸出</string>
+    <string name="tool_job_stop">停止背景指令</string>
     <string name="tool_export_file">匯出檔案</string>
     <string name="tool_open_page">開啟網頁</string>
     <string name="tool_switch_tab">切換網頁標籤</string>
