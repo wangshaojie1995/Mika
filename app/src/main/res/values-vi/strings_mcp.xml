@@ -70,6 +70,8 @@
     <string name="mcp_cli_connection_check">connect kiểm chứng kết nối. Một yêu cầu thành công sẽ cập nhật thời gian ở trên.</string>
     <string name="mcp_history_title">Cho phép máy tính xem lịch sử</string>
     <string name="mcp_history_detail">Máy tính đã kết nối có thể đọc mọi cuộc trò chuyện, bản ghi chạy và nội dung Trace đã ghi, bao gồm yêu cầu và trả lời của mô hình đã che giấu. Áp dụng cho kết nối USB và mạng riêng.</string>
+    <string name="mcp_notif_setting_title">Thông báo kết nối máy tính</string>
+    <string name="mcp_notif_setting_detail">Mở công tắc của Android chỉ dành cho thông báo này. Ẩn hoặc thu gọn nó ở đó; kết nối máy tính và các thông báo khác vẫn hoạt động.</string>
     <string name="progress_calling_mcp">Đang gọi %1$s qua MCP…</string>
     <string name="progress_called_mcp">Đã gọi %1$s qua MCP</string>
 </resources>

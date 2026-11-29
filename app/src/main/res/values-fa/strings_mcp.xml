@@ -64,6 +64,8 @@
     <string name="mcp_cli_connection_check">دستور connect اتصال را بررسی می‌کند. درخواست موفق زمان بالا را به‌روز می‌کند.</string>
     <string name="mcp_history_title">اجازه به رایانه‌ها برای مشاهدهٔ تاریخچه</string>
     <string name="mcp_history_detail">رایانه‌های متصل می‌توانند همهٔ گفتگوها، سوابق اجرا و متن گزارش‌های ثبت‌شده، از جمله درخواست‌ها و پاسخ‌های مدل با اطلاعات پوشانده‌شده، را بخوانند. این تنظیم برای اتصال‌های USB و شبکهٔ خصوصی اعمال می‌شود.</string>
+    <string name="mcp_notif_setting_title">اعلان اتصال رایانه</string>
+    <string name="mcp_notif_setting_detail">تنظیم اندروید را فقط برای همین اعلان باز می‌کند. آنجا پنهان یا جمعش کنید؛ اتصال رایانه و اعلان‌های دیگر کار می‌کنند.</string>
     <string name="mcp_port_apply">اعمال</string>
     <string name="mcp_port_custom">پورت</string>
     <string name="mcp_port_default">پیش‌فرض (%1$d)</string>
