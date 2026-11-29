@@ -67,6 +67,7 @@ class PhoneDataDeviceTest {
 
     @Test fun takesAndReturnsUserApp() = runBlocking<Unit> {
         val shell = DeviceSupport.shell()
+        DeviceSupport.resetScreens()
         DeviceSupport.sh("am start -W --display 0 -a android.settings.SETTINGS")
         Thread.sleep(1500)
         val agent = DeviceSupport.newAgent()
@@ -83,7 +84,7 @@ class PhoneDataDeviceTest {
         } finally {
             agent.release()
             // 设置留在用户屏上时,后面的测试在虚拟屏开设置会被当成「用户正在用」拒掉
-            DeviceSupport.sh("input keyevent KEYCODE_HOME")
+            DeviceSupport.resetScreens()
         }
     }
 

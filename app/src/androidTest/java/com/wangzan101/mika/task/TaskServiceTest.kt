@@ -28,7 +28,6 @@ import com.wangzan101.mika.core.model.ToolSpec
 import com.wangzan101.mika.core.personal.PersonalTask
 import com.wangzan101.mika.core.trigger.TriggerDefinition
 import com.wangzan101.mika.core.trigger.TriggerWindowState
-import com.wangzan101.mika.core.safety.verify.Verifier
 import com.wangzan101.mika.settings.FeatureFlags
 import com.wangzan101.mika.shell.IMikaShell
 import org.junit.After
@@ -140,9 +139,9 @@ class TaskServiceTest {
                 override val capabilities = Capabilities(toolCalls = false, vision = false, contextTokens = 8_000, reasoning = false)
                 override suspend fun complete(system: String, messages: List<Message>, tools: List<ToolSpec>): ModelReply {
                     // 配了轻量模型时,判意图、起标题先问它;别的只可能是核查,数下来
-                    if (system == INTENT) return ModelReply(listOf(Part.Text("ACT")), StopReason.EndTurn, null)
-                    if (system == TITLE) return ModelReply(listOf(Part.Text("测试对话")), StopReason.EndTurn, null)
-                    if (system == Verifier.PROMPT) lightChecks.incrementAndGet()
+                    if (SideCalls.isRole(system, "intent_gate") || SideCalls.isRole(system, "conversation_title"))
+                        return ModelReply(listOf(Part.Text(SideCalls.reply(system))), StopReason.EndTurn, null)
+                    if (SideCalls.isRole(system, "verifier")) lightChecks.incrementAndGet()
                     return ModelReply(listOf(Part.Text(ScriptedModel.CANNOT_VERIFY)), StopReason.EndTurn, null)
                 }
             }
@@ -296,8 +295,8 @@ class TaskServiceTest {
                 override val capabilities = Capabilities(toolCalls = false, vision = false, contextTokens = 8_000, reasoning = false)
                 override suspend fun complete(system: String, messages: List<Message>, tools: List<ToolSpec>): ModelReply {
                     // 开局判意图的那一问答「要操作」,别的轻量调用只有写交代这一次
-                    if (system == INTENT) return ModelReply(listOf(Part.Text("ACT")), StopReason.EndTurn, null)
-                    if (system != SUMMARY) throw IllegalStateException("not for this test")
+                    if (SideCalls.isRole(system, "intent_gate")) return ModelReply(listOf(Part.Text("ACT")), StopReason.EndTurn, null)
+                    if (!SideCalls.isRole(system, "stop_summary")) throw IllegalStateException("not for this test")
                     assertTrue(tools.isEmpty())
                     asked.incrementAndGet()
                     // 交代先别写完:看得到「正在整理」
@@ -329,7 +328,7 @@ class TaskServiceTest {
             object : ChatModel {
                 override val capabilities = Capabilities(toolCalls = false, vision = false, contextTokens = 8_000, reasoning = false)
                 override suspend fun complete(system: String, messages: List<Message>, tools: List<ToolSpec>): ModelReply =
-                    if (system == INTENT) ModelReply(listOf(Part.Text("ACT")), StopReason.EndTurn, null) else throw IllegalStateException("down")
+                    if (SideCalls.isRole(system, "intent_gate")) ModelReply(listOf(Part.Text("ACT")), StopReason.EndTurn, null) else throw IllegalStateException("down")
             }
         }
         startWithSettingsOpen()
@@ -448,8 +447,5 @@ class TaskServiceTest {
 
     private companion object {
         const val MAX_TASKS = 4
-        val INTENT by lazy { com.wangzan101.mika.core.prompt.Prompts.role("intent_gate") }
-        val SUMMARY by lazy { com.wangzan101.mika.core.prompt.Prompts.role("stop_summary") }
-        val TITLE by lazy { com.wangzan101.mika.core.prompt.Prompts.role("conversation_title") }
     }
 }

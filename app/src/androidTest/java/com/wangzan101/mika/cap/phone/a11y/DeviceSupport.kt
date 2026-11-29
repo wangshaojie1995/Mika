@@ -114,6 +114,56 @@ object DeviceSupport {
         return "$topDisplay $focus focusedApp=$focusedApp topTask=${shell.topTaskId(android.view.Display.DEFAULT_DISPLAY)}"
     }
 
+    /**
+     * 每个要用到主屏或「设置」的真机测试开始前调一次:回桌面,关掉测试会开的 App。
+     * 前一个测试留下的状态(App 停在子页面上、仍在用户屏上)会让后面的测试打开时落在别处,或被当成「用户正在用」拒掉。
+     */
+    fun resetScreens(vararg packages: String = arrayOf(SETTINGS)) {
+        sh("input keyevent KEYCODE_HOME")
+        for (p in packages) sh("am force-stop $p")
+        Thread.sleep(500)
+    }
+
+    /**
+     * 在 [displayId] 上替用户按坐标点 [x],[y]。落点被 Mika 自己的窗口(悬浮胶囊、提示条)盖住时不点、返回 false:
+     * 按坐标点下去会点到 Mika 的按钮上(胶囊上的「停止」会把任务取消),而真人看得见胶囊,不会这样点。
+     */
+    fun tapAsUser(displayId: Int, x: Int, y: Int): Boolean {
+        if (coveredByMika(displayId, x, y)) return false
+        sh("input -d $displayId tap $x $y")
+        return true
+    }
+
+    /** [x],[y] 是否落在 Mika 自己的窗口里。 */
+    fun coveredByMika(displayId: Int, x: Int, y: Int): Boolean {
+        val mika = InstrumentationRegistry.getInstrumentation().targetContext.packageName
+        return service().windowsOn(displayId).any { w ->
+            w.root?.packageName?.toString() == mika && android.graphics.Rect().also(w::getBoundsInScreen).contains(x, y)
+        }
+    }
+
+    /**
+     * [displayId] 上 [packageName] 的窗口里,用户会去点的第一行:可点、不是开关或输入框、看得见字(字常在子节点上,
+     * 可点的是外面那一行),且没被 Mika 的窗口盖住。返回它在屏上的范围;没有返回 null。
+     * 只认自己带字的节点会漏掉大多数列表行,只剩搜索框这类输入框,点下去弹出键盘、改了页面状态。
+     */
+    fun userTappable(displayId: Int, packageName: String): android.graphics.Rect? {
+        val root = service().windowsOn(displayId).mapNotNull { it.root }.firstOrNull { it.packageName?.toString() == packageName } ?: return null
+        fun label(n: android.view.accessibility.AccessibilityNodeInfo, depth: Int = 0): String? =
+            n.text?.toString()?.takeIf { it.isNotBlank() }
+                ?: n.contentDescription?.toString()?.takeIf { it.isNotBlank() }
+                ?: if (depth < 4) (0 until n.childCount).firstNotNullOfOrNull { i -> n.getChild(i)?.let { label(it, depth + 1) } } else null
+        fun find(n: android.view.accessibility.AccessibilityNodeInfo): android.graphics.Rect? {
+            if (n.isClickable && !n.isCheckable && !n.isEditable && n.isVisibleToUser && label(n) != null) {
+                val r = android.graphics.Rect().also(n::getBoundsInScreen)
+                if (!r.isEmpty && !coveredByMika(displayId, r.centerX(), r.centerY())) return r
+            }
+            for (i in 0 until n.childCount) n.getChild(i)?.let { c -> find(c)?.let { return it } }
+            return null
+        }
+        return find(root)
+    }
+
     fun <T : Any> pollUntil(timeoutMs: Long, block: () -> T?): T? {
         val end = System.currentTimeMillis() + timeoutMs
         while (System.currentTimeMillis() < end) {
