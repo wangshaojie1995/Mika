@@ -25,7 +25,7 @@ class PhoneDataDeviceTest {
     private fun args(vararg p: Pair<String, Any>) = JsonObject(p.associate { (k, v) -> k to if (v is Number) JsonPrimitive(v) else JsonPrimitive(v.toString()) })
     private fun JsonObject.ok() = this["ok"]?.jsonPrimitive?.content == "true"
 
-    @Test fun grantsAndReadsEveryKind() = runBlocking {
+    @Test fun grantsAndReadsEveryKind() = runBlocking<Unit> {
         DeviceSupport.shell()
         val missing = app.phoneData.grantAll()
         Log.i(TAG, "grant missing=$missing status=${app.phoneData.status()}")
@@ -47,7 +47,7 @@ class PhoneDataDeviceTest {
         for (k in listOf("device_status", "apps", "system_setting", "clipboard")) assertTrue("$k failed: $failed", failed.none { it.startsWith("$k:") })
     }
 
-    @Test fun clipboardRoundTrip() = runBlocking {
+    @Test fun clipboardRoundTrip() = runBlocking<Unit> {
         DeviceSupport.shell()
         val before = app.phoneData.read("clipboard", args())
         val w = app.phoneData.write("clipboard", args("value" to "mika-device-test"))
@@ -58,14 +58,14 @@ class PhoneDataDeviceTest {
         Log.i(TAG, "clipboard before=$before")
     }
 
-    @Test fun recordsSystemAudio() = runBlocking {
+    @Test fun recordsSystemAudio() = runBlocking<Unit> {
         DeviceSupport.shell()
         val r = app.phoneData.read("system_audio", args("seconds" to 3))
         Log.i(TAG, "system_audio -> $r")
         assertTrue(r.toString(), r.ok())
     }
 
-    @Test fun takesAndReturnsUserApp() = runBlocking {
+    @Test fun takesAndReturnsUserApp() = runBlocking<Unit> {
         val shell = DeviceSupport.shell()
         DeviceSupport.sh("am start -W --display 0 -a android.settings.SETTINGS")
         Thread.sleep(1500)

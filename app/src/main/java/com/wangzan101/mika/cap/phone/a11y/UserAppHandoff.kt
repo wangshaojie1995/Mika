@@ -1,6 +1,7 @@
 package com.wangzan101.mika.cap.phone.a11y
 
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.SystemClock
 import android.view.Display
 import com.wangzan101.mika.core.screen.uistate.ActionResult
@@ -16,9 +17,12 @@ internal class UserAppHandoff(private val screen: AndroidScreen) {
     /** 从用户屏上接过来的任务;[present] 只挪它。 */
     @Volatile private var adopted: Int = -1
 
-    private fun launchers(): Set<String> = screen.a11y.packageManager
-        .queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), 0)
-        .mapTo(HashSet()) { it.activityInfo.packageName }
+    /** 只认当前默认桌面:设置等 App 也挂着 HOME(开机兜底页),全列出来会把它们当成桌面。 */
+    private fun launchers(): Set<String> = setOfNotNull(
+        screen.a11y.packageManager.resolveActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), PackageManager.MATCH_DEFAULT_ONLY)
+            ?.activityInfo?.packageName,
+        "android",
+    )
 
     suspend fun adopt(): ActionResult = withContext(Dispatchers.IO) {
         val shell = screen.shell
