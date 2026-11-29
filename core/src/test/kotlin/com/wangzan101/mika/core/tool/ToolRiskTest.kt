@@ -39,6 +39,7 @@ class ToolRiskTest {
     /** 原来要过锁屏/暂停关卡的工具表。 */
     private val oldWriting = both("tap", "scroll", "swipe", "type_text", "clear_text", "back", "press_key", "diagnose") + setOf(
         "phone_launch_app", "phone_share_text", "phone_share_audio", "phone_share_image", "phone_share_video", "phone_gesture", "phone_sms_login", "hand_to_user",
+        "phone_take_user_app", "phone_present_to_user",
         "phone_set_alarm", "phone_set_timer", "phone_show_alarms", "phone_add_calendar_event", "phone_set_wheel",
         "web_navigate", "web_tabs", "web_upload", "web_interact", "web_site_mode", "phone_open_link", "web_keep_open", "phone_app_after_task",
     )
@@ -107,7 +108,8 @@ class ToolRiskTest {
                 "list_device_files", "copy_device_file", "search_device_files", "list_device_directory_hints", "update_device_directory_description",
                 "audio_generate", "audio_save", "audio_transcribe", "speak",
                 "image_generate", "image_edit", "image_save",
-                "video_frames", "video_info", "video_save", "video_generate", "wechat_send_owner")
+                "video_frames", "video_info", "video_save", "video_generate", "wechat_send_owner",
+                "phone_data_read", "phone_data_write", "sms_send")
         assertEquals(refused, allTools().filter { !it.readOnly }.map { it.name }.toSet())
         // root 命令、通话工具都只在给了端口时登记:各给一个,所有工具都在
         val d = toolDispatcher(FakeScreen(), audio = NoAudioPort, audioSaveEnabled = true, audioSpeakTool = true, transcribe = NoTranscribePort,
@@ -123,6 +125,10 @@ class ToolRiskTest {
             override suspend fun answer(callId: String) = JsonObject(emptyMap())
             override suspend fun hangup(callId: String) = JsonObject(emptyMap())
             override suspend fun takeover() = JsonObject(emptyMap())
+        }, phoneData = object : com.wangzan101.mika.core.cap.phonedata.PhoneDataPort {
+            override suspend fun read(kind: String, args: JsonObject): JsonObject = error("read call reached phone data")
+            override suspend fun write(kind: String, args: JsonObject): JsonObject = error("read call reached phone data")
+            override suspend fun sendSms(to: String, text: String, sim: String?): JsonObject = error("read call reached phone data")
         }, wechatOwner = com.wangzan101.mika.core.cap.wechat.WechatOwnerPort {
             com.wangzan101.mika.core.cap.wechat.WechatOwnerResult(com.wangzan101.mika.core.cap.wechat.WechatOwnerResult.Status.Unavailable)
         })

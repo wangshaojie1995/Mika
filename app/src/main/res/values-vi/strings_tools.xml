@@ -81,4 +81,9 @@
     <string name="tool_mika_confirm_login">Xác nhận đăng nhập</string>
     <string name="tool_mika_favorites">Các trang thường dùng</string>
     <string name="tool_wechat_owner">Gửi tới WeChat của tôi</string>
+    <string name="tool_phone_data_read">Đọc dữ liệu điện thoại</string>
+    <string name="tool_phone_data_write">Thay đổi dữ liệu điện thoại</string>
+    <string name="tool_sms_send">Gửi tin nhắn</string>
+    <string name="tool_take_user_app">Tiếp quản ứng dụng trên màn hình của bạn</string>
+    <string name="tool_present_to_user">Trả ứng dụng về màn hình của bạn</string>
 </resources>
