@@ -33,6 +33,7 @@
 | [remote-mcp.md](remote-mcp.md) | 自托管远程 CLI / MCP 的部署、手机鉴权和断线语义 |
 | [teach-mika.md](teach-mika.md) | 人工示范怎样收成待确认的知识型技能 |
 | [anywhere.md](anywhere.md) | 只读 Web 控制台的手机端端点：对话与运行状态的契约、安全边界、已知限制与验证 |
+| [assistant.md](assistant.md) | 默认数字助理：长按电源键叫出、系统交来的屏幕、和胶囊共用的发送与语音识别的影响 |
 
 ## 仓库里别处的开发文档
 
