@@ -711,6 +711,17 @@ internal fun SettingsContent(
             ) { RowChevron() }
             ListRow(MikaIcons.Shield, stringResource(R.string.appaccess_title), onClick = onOpenAppAccess) { RowChevron() }
             ListRow(MikaIcons.Shield, stringResource(R.string.sms_login_title), onClick = onOpenSmsLogin) { RowChevron() }
+            val runContext = LocalContext.current
+            var keepScreens by remember { mutableStateOf(FeatureFlags.get(runContext).keepRunScreens()) }
+            val setKeepScreens: (Boolean) -> Unit = { on ->
+                keepScreens = on
+                FeatureFlags.get(runContext).setKeepRunScreens(on)
+                if (!on) Thread { RunStore(runContext).clearScreens() }.start()
+            }
+            ListRow(
+                MikaIcons.EyeOff, stringResource(R.string.settings_keep_run_screens), note = stringResource(R.string.settings_keep_run_screens_sub),
+                onClick = { setKeepScreens(!keepScreens) },
+            ) { MikaSwitch(keepScreens, setKeepScreens, Modifier.testTag("keep-run-screens")) }
         }
 
         GroupLabel(stringResource(R.string.settings_advanced))
