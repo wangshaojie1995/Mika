@@ -1,5 +1,6 @@
 package com.wangzan101.mika.task
 
+import com.wangzan101.mika.cap.phone.shell.AudioMuteLedger
 import org.junit.Rule
 import com.wangzan101.mika.ChineseUi
 import com.wangzan101.mika.DeviceTaskState
@@ -224,7 +225,7 @@ class TaskServiceTest {
     fun openingSameAppPauses() {
         val displayId = startWithSettingsOpen()
         // 静音在旁路协程里跟着打开的 App 做,稍等
-        assertEquals("ignore", pollUntil(5_000) { shell.getAudioMode(SETTINGS)?.takeIf { it == "ignore" } } ?: shell.getAudioMode(SETTINGS))
+        assertEquals(AudioMuteLedger.MUTED_MODE, pollUntil(5_000) { shell.getAudioMode(SETTINGS)?.takeIf { it == AudioMuteLedger.MUTED_MODE } } ?: shell.getAudioMode(SETTINGS))
 
         // 模拟用户在主屏打开了同一个 App:任务被挪到主屏
         assertTrue(shell.moveTask(settingsTask, Display.DEFAULT_DISPLAY))
@@ -347,7 +348,7 @@ class TaskServiceTest {
     @Test
     fun lockPausesAndUnlockResumes() {
         startWithSettingsOpen()
-        sh("input keyevent KEYCODE_SLEEP")
+        DeviceSupport.sleepScreen()
         model.feed("phone_back")
         assertEquals(TaskState.Held(TaskGate.LOCKED), awaitState { it == TaskState.Held(TaskGate.LOCKED) })
         // 由人解锁;解锁后应自动继续,不需要点继续
@@ -369,7 +370,7 @@ class TaskServiceTest {
         try {
             TaskService.startTrigger(context, "测试定时任务", conversation, conversation, null)
             assertEquals(1, model.awaitCall().number)
-            sh("input keyevent KEYCODE_SLEEP")
+            DeviceSupport.sleepScreen()
             assertNotNull("screen did not turn off", pollUntil(5_000) { true.takeIf { !power.isInteractive } })
 
             model.feed("phone_launch_app", """{"package":"$SETTINGS"}""")
@@ -433,7 +434,7 @@ class TaskServiceTest {
         try {
             start("测试普通任务")
             assertEquals(1, model.awaitCall().number)
-            sh("input keyevent KEYCODE_SLEEP")
+            DeviceSupport.sleepScreen()
             assertNotNull("screen did not turn off", pollUntil(5_000) { true.takeIf { !power.isInteractive } })
 
             model.feed("phone_launch_app", """{"package":"$SETTINGS"}""")
