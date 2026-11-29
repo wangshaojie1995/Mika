@@ -74,4 +74,15 @@
     <string name="mcp_port_title">پورت شنود</string>
     <string name="progress_calling_mcp">در حال فراخوانی %1$s از طریق MCP…</string>
     <string name="progress_called_mcp">‏%1$s از طریق MCP فراخوانی شد</string>
+    <string name="mcp_task_log_title">گزارش کارهای از راه دور</string>
+    <string name="mcp_task_log_sub">کارهایی که رایانه‌ها روی این گوشی شروع کرده‌اند: کی، از چه راهی و چه چیزی</string>
+    <string name="mcp_task_log_empty">هنوز هیچ رایانه‌ای کاری شروع نکرده است</string>
+    <string name="mcp_task_log_foot">فقط %1$d مورد آخر نگه داشته می‌شود. این گزارش هیچ کاری را متوقف نمی‌کند.</string>
+    <string name="mcp_task_log_clear">پاک کردن گزارش</string>
+    <string name="mcp_task_log_clear_confirm">کل گزارش کارهای از راه دور در این گوشی پاک شود؟ سوابق اجرا تغییری نمی‌کنند.</string>
+    <string name="mcp_task_log_open_run">دیدن اجرا</string>
+    <string name="mcp_task_log_close">بستن</string>
+    <string name="mcp_task_log_via_usb">USB</string>
+    <string name="mcp_task_log_via_network">Wi-Fi / VPN</string>
+    <string name="mcp_task_log_via_relay">دروازه راه دور</string>
 </resources>

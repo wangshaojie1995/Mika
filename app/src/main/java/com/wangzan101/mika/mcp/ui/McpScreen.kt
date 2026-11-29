@@ -18,6 +18,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -68,8 +69,13 @@ import kotlinx.coroutines.withContext
 
 /** 展示现有连接状态,不把启用开关或监听端口当作电脑已连接。刷新仍只在本页,沿用两秒间隔。 */
 @Composable
-fun McpScreen(runtime: McpRuntime, onBack: () -> Unit) {
+fun McpScreen(runtime: McpRuntime, onBack: () -> Unit, onOpenRun: ((String) -> Unit)? = null) {
     val context = LocalContext.current
+    var showLog by rememberSaveable { mutableStateOf(false) }
+    if (showLog) {
+        McpTaskLogScreen(runtime.taskLog, runtime::runIdFor, onOpenRun, onBack = { showLog = false })
+        return
+    }
     val enabled by runtime.settings.enabled.collectAsState()
     val usbOn by runtime.usb.enabled.collectAsState()
     val relayConfig by runtime.relaySettings.config.collectAsState()
@@ -123,6 +129,7 @@ fun McpScreen(runtime: McpRuntime, onBack: () -> Unit) {
             DeviceAccessSection(runtime.device.settings)
         },
         relayGuide = { mcp -> RelaySection(runtime, mcp) { copy(context, it) } },
+        onOpenLog = { showLog = true },
     )
     if (confirmRegenerate) MikaDialog(
         onDismissRequest = { confirmRegenerate = false },
@@ -158,6 +165,7 @@ internal fun ComputerAccessPage(
     onRegenerate: () -> Unit,
     deviceSettings: @Composable () -> Unit,
     relayGuide: (@Composable (Boolean) -> Unit)? = null,
+    onOpenLog: (() -> Unit)? = null,
 ) {
     var client by remember { mutableStateOf(0) }
     var advanced by remember { mutableStateOf(false) }
@@ -171,6 +179,10 @@ internal fun ComputerAccessPage(
     var transport by remember { mutableStateOf(0) }
     PageScaffold(stringResource(R.string.mcp_title), onBack) {
         ConnectionStatus(ui)
+        if (onOpenLog != null) GroupCard {
+            ListRow(MikaIcons.Clock, stringResource(R.string.mcp_task_log_title), stringResource(R.string.mcp_task_log_sub),
+                first = true, onClick = onOpenLog, modifier = Modifier.testTag("remote-task-log-open"))
+        }
         GroupLabel(stringResource(R.string.mcp_choose_client))
         SegmentedControl(listOf("CLI / Skill", "MCP"), client, { client = it },
             Modifier.padding(bottom = 12.dp), tags = listOf("computer-cli", "computer-mcp"))
