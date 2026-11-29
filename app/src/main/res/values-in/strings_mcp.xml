@@ -74,4 +74,15 @@
     <string name="mcp_notif_setting_detail">Membuka pengaturan Android khusus untuk notifikasi ini. Sembunyikan atau ciutkan di sana; koneksi komputer dan notifikasi lain tetap berjalan.</string>
     <string name="progress_calling_mcp">Memanggil %1$s via MCP…</string>
     <string name="progress_called_mcp">%1$s telah dipanggil via MCP</string>
+    <string name="mcp_task_log_title">Log tugas jarak jauh</string>
+    <string name="mcp_task_log_sub">Tugas yang dimulai komputer di ponsel ini: kapan, lewat apa, dan apa</string>
+    <string name="mcp_task_log_empty">Belum ada komputer yang memulai tugas</string>
+    <string name="mcp_task_log_foot">Hanya %1$d terbaru yang disimpan. Log tidak pernah memblokir tugas.</string>
+    <string name="mcp_task_log_clear">Hapus log</string>
+    <string name="mcp_task_log_clear_confirm">Hapus seluruh log tugas jarak jauh di ponsel ini? Catatan proses tidak terpengaruh.</string>
+    <string name="mcp_task_log_open_run">Lihat proses</string>
+    <string name="mcp_task_log_close">Tutup</string>
+    <string name="mcp_task_log_via_usb">USB</string>
+    <string name="mcp_task_log_via_network">Wi-Fi / VPN</string>
+    <string name="mcp_task_log_via_relay">Gateway jarak jauh</string>
 </resources>

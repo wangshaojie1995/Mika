@@ -74,4 +74,15 @@
     <string name="mcp_notif_setting_detail">Abre o controle do Android só para esta notificação. Oculte ou recolha-a lá; a conexão com o computador e as outras notificações continuam funcionando.</string>
     <string name="progress_calling_mcp">Chamando %1$s via MCP…</string>
     <string name="progress_called_mcp">%1$s chamado via MCP</string>
+    <string name="mcp_task_log_title">Registro de tarefas remotas</string>
+    <string name="mcp_task_log_sub">Tarefas que computadores iniciaram neste celular: quando, como e o quê</string>
+    <string name="mcp_task_log_empty">Nenhum computador iniciou uma tarefa ainda</string>
+    <string name="mcp_task_log_foot">Só as %1$d mais recentes são mantidas. O registro nunca bloqueia uma tarefa.</string>
+    <string name="mcp_task_log_clear">Limpar registro</string>
+    <string name="mcp_task_log_clear_confirm">Apagar todo o registro de tarefas remotas deste celular? Os registros de execução não são afetados.</string>
+    <string name="mcp_task_log_open_run">Ver execução</string>
+    <string name="mcp_task_log_close">Fechar</string>
+    <string name="mcp_task_log_via_usb">USB</string>
+    <string name="mcp_task_log_via_network">Wi-Fi / VPN</string>
+    <string name="mcp_task_log_via_relay">Gateway remoto</string>
 </resources>
