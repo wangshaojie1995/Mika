@@ -17,6 +17,15 @@ class AnswerCarryTest {
     @Test fun shortNoteIsNotABody() {
         assertTrue(!AnswerCarry.isBody("我先打开下载页看看"))
         assertTrue(AnswerCarry.isBody(table))
+        assertTrue(AnswerCarry.isBody("找到这几款:\n- 甲,299 元\n- 乙,349 元"))
+        assertTrue(AnswerCarry.isBody("1. 甲\n2. 乙"))
+    }
+
+    // 多行、很长的进度说明不是正文:不能接到回答前面
+    @Test fun multiLineProgressNoteIsNotABody() {
+        val note = "已打开设置。\n现在核对 WLAN 页面上列出的已连接网络名称和信号强度,确认和用户说的是同一个网络,再决定下一步要不要切换到另一个网络或者忘记当前网络重新连接。"
+        assertTrue(!AnswerCarry.isBody(note))
+        assertEquals("已连上家里的网络。", AnswerCarry.merge(note, "已连上家里的网络。"))
     }
 
     @Test fun bodyMissingFromTheAnswerIsPutInFront() {
