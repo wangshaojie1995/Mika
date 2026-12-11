@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 6d96cde7318e -->
+<!-- translated-from: README.md @ 09d2029a7abd -->
 
 <div align="center">
 
@@ -10,11 +10,12 @@
 
 アプリの操作、ウェブ検索、コードの実行、画像や動画の生成、電話の応答と発信、スマホのデータの読み書きまでこなします。作業は見えないバックグラウンド画面で進むので、その間もスマホはいつもどおり使えます。
 
-<a href="https://github.com/wangzan101/Mika/releases/latest"><img src="https://img.shields.io/badge/APK%20%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89-Android%2010%2B-2ea043?style=for-the-badge&logo=android&logoColor=white" alt="APK をダウンロード" /></a> <a href="#3-ステップで始める"><img src="https://img.shields.io/badge/3%20ステップで始める-↓-555?style=for-the-badge" alt="3 ステップで始める" /></a> <a href="../README.en.md"><img src="https://img.shields.io/badge/ドキュメント-ガイド-555?style=for-the-badge" alt="ドキュメント" /></a>
+<a href="https://github.com/wangzan101/Mika/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.ja.dark.svg" /><img src="../media/readme/download.ja.light.svg" width="340" alt="APK をダウンロード" /></picture></a>
+
+<sub>Android 10+ · オープンソースで無料 · サーバーなし · Root 不要</sub><br/>
+<sub><a href="#3-ステップで始める">3 ステップで始める ↓</a> · <a href="../README.en.md">ドキュメント</a></sub>
 
 <a href="https://github.com/wangzan101/Mika"><img src="https://img.shields.io/github/stars/wangzan101/Mika?style=flat&logo=github&label=Star&color=FFD700" alt="Star" /></a> <a href="https://github.com/wangzan101/Mika/releases"><img src="https://img.shields.io/github/downloads/wangzan101/Mika/total?label=%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89&color=2ea043" alt="ダウンロード数" /></a> <a href="https://github.com/wangzan101/Mika/releases/latest"><img src="https://img.shields.io/github/v/release/wangzan101/Mika?include_prereleases&label=%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3" alt="バージョン" /></a> <a href="https://trendshift.io/repositories/326940#achievements"><img src="https://img.shields.io/badge/Trendshift-Kotlin%20デイリー%2Fウィークリー%201位-555" alt="Trendshift" /></a>
-
-<sub>オープンソースで無料 · サーバーなし · Root 不要</sub>
 
 <img src="../media/readme/hero.webp" width="100%" alt="Mika の紹介アニメーション：まず Mika のアイコンと「スマホの中の AI アシスタント」。続いて「近くのミルクティー店を 3 軒比べて表にして」とひと言。あなたがスマホを使い続けている間に、Mika はバックグラウンド画面でデリバリーアプリを開いて 1 軒ずつ比べ、表にして会話に返します。続いて実機の画面録画 3 本：ウェブで 2 機種を比べて表にする、小紅書で見たカフェ 3 軒を大衆点評に保存する、明細から支出のグラフを描く。最後にできることを 8 種類紹介" />
 
