@@ -600,7 +600,9 @@ internal fun screenText(s: ScreenSnapshot): String {
     val dialog = s.web?.dialog?.let { "网页弹框(${it.kind}):${it.message.replace('\n', ' ')}" }
     if (names.isEmpty() && title == null && dialog == null) return ""
     val where = s.web?.let { "当前网页:${it.url}" } ?: "当前 App:${s.packageName ?: "未知"}"
-    return (listOfNotNull(where, title, dialog) + names).joinToString("\n").take(MAX_READ_CHARS)
+    // 模型读到的网页链接目标(视频号、商品编号常只在这里)也是这一屏的事实;排在元素文字后面,放不下时先截掉它们
+    val links = s.elements.mapNotNull { e -> e.href?.takeIf { !e.secret && it.isNotBlank() } }.distinct().map { "链接目标:$it" }
+    return (listOfNotNull(where, title, dialog) + names + links).joinToString("\n").take(MAX_READ_CHARS)
 }
 
 /** 无障碍文字仍是主证据；本机 OCR 只追加树里缺失的屏幕文字。 */
