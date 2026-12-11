@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 09d2029a7abd -->
+<!-- translated-from: README.md @ ceef788e22ae -->
 <div align="center">
 
 <img src="../media/logo.png" alt="Mika" width="88" />
@@ -9,7 +9,7 @@
 
 Nó điều khiển ứng dụng, duyệt web, chạy code, tạo ảnh và video, nghe và gọi điện thoại, đọc và ghi dữ liệu trên điện thoại. Nó làm việc trên một màn hình nền ẩn, nên bạn vẫn dùng điện thoại như bình thường.
 
-<a href="https://github.com/wangzan101/Mika/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.vi.dark.svg" /><img src="../media/readme/download.vi.light.svg" width="340" alt="Tải APK" /></picture></a>
+<a href="https://github.com/wangzan101/Mika/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.vi.dark.svg" /><img src="../media/readme/download.vi.light.svg" height="102" alt="Tải APK" /></picture></a>&nbsp;<a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star.vi.dark.svg" /><img src="../media/readme/star.vi.light.svg" height="102" alt="Star" /></picture></a>
 
 <sub>Android 10+ · Mã nguồn mở và miễn phí · Không máy chủ · Không cần root</sub><br/>
 <sub><a href="#bắt-đầu-trong-ba-bước">Bắt đầu ↓</a> · <a href="../README.en.md">Tài liệu</a></sub>
@@ -211,7 +211,7 @@ flowchart LR
 - **Báo lỗi**: [mở một issue](https://github.com/wangzan101/Mika/issues/new/choose); trong ứng dụng, About › Send feedback (Giới thiệu › Gửi phản hồi) có thể đính kèm thông tin chẩn đoán
 - **Đóng góp**: cách dễ nhất để bắt đầu là thêm kiến thức sử dụng cho một ứng dụng hoặc trang web (văn bản thuần, không cần code); đóng góp mã cũng rất được hoan nghênh, xem [hướng dẫn đóng góp](../../.github/CONTRIBUTING.md)
 
-<p align="center">⭐ Nếu Mika giúp bạn tiết kiệm thời gian, hãy cho nó một sao — để nhiều người biết đến nó hơn.</p>
+<p align="center"><a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star-card.vi.dark.svg" /><img src="../media/readme/star-card.vi.light.svg" width="640" alt="Nếu Mika giúp bạn tiết kiệm thời gian, hãy cho nó một sao — để nhiều người biết đến nó hơn." /></picture></a></p>
 
 ## Star History
 

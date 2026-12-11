@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 09d2029a7abd -->
+<!-- translated-from: README.md @ ceef788e22ae -->
 
 <div align="center">
 
@@ -10,7 +10,7 @@
 
 アプリの操作、ウェブ検索、コードの実行、画像や動画の生成、電話の応答と発信、スマホのデータの読み書きまでこなします。作業は見えないバックグラウンド画面で進むので、その間もスマホはいつもどおり使えます。
 
-<a href="https://github.com/wangzan101/Mika/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.ja.dark.svg" /><img src="../media/readme/download.ja.light.svg" width="340" alt="APK をダウンロード" /></picture></a>
+<a href="https://github.com/wangzan101/Mika/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.ja.dark.svg" /><img src="../media/readme/download.ja.light.svg" height="102" alt="APK をダウンロード" /></picture></a>&nbsp;<a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star.ja.dark.svg" /><img src="../media/readme/star.ja.light.svg" height="102" alt="Star" /></picture></a>
 
 <sub>Android 10+ · オープンソースで無料 · サーバーなし · Root 不要</sub><br/>
 <sub><a href="#3-ステップで始める">3 ステップで始める ↓</a> · <a href="../README.en.md">ドキュメント</a></sub>
@@ -213,7 +213,7 @@ flowchart LR
 - **問題を報告**：[Issue を作成](https://github.com/wangzan101/Mika/issues/new/choose)。アプリの「Mika について › フィードバックを送信」から診断情報を添えられます
 - **貢献する**：いちばん気軽なのは、アプリやサイトの使い方の知識を書き足すこと（プレーンテキストで、コードは不要）。コードでの貢献も歓迎します。[コントリビューションガイド](../../.github/CONTRIBUTING.md)をご覧ください
 
-<p align="center">⭐ Mika が時間を節約してくれたら、Star を付けてより多くの人に見つけてもらいましょう。</p>
+<p align="center"><a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star-card.ja.dark.svg" /><img src="../media/readme/star-card.ja.light.svg" width="640" alt="Mika が時間を節約してくれたら、Star を付けてより多くの人に見つけてもらいましょう。" /></picture></a></p>
 
 ## Star History
 

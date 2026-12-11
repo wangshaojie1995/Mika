@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 09d2029a7abd -->
+<!-- translated-from: README.md @ ceef788e22ae -->
 
 <div dir="rtl">
 
@@ -12,7 +12,7 @@
 
 با برنامه‌ها کار می‌کند، در وب می‌گردد، کد اجرا می‌کند، تصویر و ویدیو می‌سازد، به تماس‌ها پاسخ می‌دهد و تماس می‌گیرد، و داده‌های گوشی‌تان را می‌خواند و می‌نویسد. روی یک صفحهٔ پس‌زمینهٔ پنهان کار می‌کند، پس شما مثل همیشه از گوشی‌تان استفاده می‌کنید.
 
-<a href="https://github.com/wangzan101/Mika/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.fa.dark.svg" /><img src="../media/readme/download.fa.light.svg" width="340" alt="دانلود APK" /></picture></a>
+<a href="https://github.com/wangzan101/Mika/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.fa.dark.svg" /><img src="../media/readme/download.fa.light.svg" height="102" alt="دانلود APK" /></picture></a>&nbsp;<a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star.fa.dark.svg" /><img src="../media/readme/star.fa.light.svg" height="102" alt="Star" /></picture></a>
 
 <sub>Android 10+ · متن‌باز و رایگان · بدون سرور · بدون روت</sub><br/>
 <sub><a href="#شروع-در-سه-گام">شروع ↓</a> · <a href="../README.en.md">مستندات</a></sub>
@@ -214,7 +214,7 @@ flowchart LR
 - **گزارش مشکل**: [یک issue باز کنید](https://github.com/wangzan101/Mika/issues/new/choose)؛ گزینهٔ دربارهٔ میکا › ارسال بازخورد در برنامه می‌تواند اطلاعات عیب‌یابی پیوست کند
 - **مشارکت**: ساده‌ترین شروع، افزودن دانش استفاده برای یک برنامه یا وب‌سایت است (متن ساده، بدون نیاز به کد)؛ از مشارکت در کد هم استقبال می‌کنیم، [راهنمای مشارکت](../../.github/CONTRIBUTING.md) را ببینید
 
-<p align="center">⭐ اگر Mika در وقتتان صرفه‌جویی می‌کند، به آن ستاره بدهید — این کمک می‌کند افراد بیشتری پیدایش کنند.</p>
+<p align="center"><a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star-card.fa.dark.svg" /><img src="../media/readme/star-card.fa.light.svg" width="640" alt="اگر Mika در وقتتان صرفه‌جویی می‌کند، به آن ستاره بدهید — این کمک می‌کند افراد بیشتری پیدایش کنند." /></picture></a></p>
 
 ## تاریخچهٔ ستاره‌ها
 

@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 09d2029a7abd -->
+<!-- translated-from: README.md @ ceef788e22ae -->
 <div align="center">
 
 <img src="../media/logo.png" alt="Mika" width="88" />
@@ -9,7 +9,7 @@
 
 Mika mengoperasikan aplikasi, menjelajah web, menjalankan kode, membuat gambar dan video, menerima dan melakukan panggilan, serta membaca dan menulis data ponsel Anda. Mika bekerja di layar latar belakang yang tersembunyi, jadi Anda tetap bisa memakai ponsel seperti biasa.
 
-<a href="https://github.com/wangzan101/Mika/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.id.dark.svg" /><img src="../media/readme/download.id.light.svg" width="340" alt="Unduh APK" /></picture></a>
+<a href="https://github.com/wangzan101/Mika/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.id.dark.svg" /><img src="../media/readme/download.id.light.svg" height="102" alt="Unduh APK" /></picture></a>&nbsp;<a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star.id.dark.svg" /><img src="../media/readme/star.id.light.svg" height="102" alt="Star" /></picture></a>
 
 <sub>Android 10+ · Sumber terbuka dan gratis · Tanpa server · Tanpa root</sub><br/>
 <sub><a href="#mulai-dalam-tiga-langkah">Mulai ↓</a> · <a href="../README.en.md">Dokumentasi</a></sub>
@@ -211,7 +211,7 @@ flowchart LR
 - **Laporkan masalah**: [buka issue](https://github.com/wangzan101/Mika/issues/new/choose); Tentang Mika › Kirim masukan di aplikasi bisa melampirkan data diagnostik
 - **Berkontribusi**: cara termudah untuk mulai adalah menambahkan pengetahuan penggunaan untuk sebuah aplikasi atau situs web (teks biasa, tanpa kode); kontribusi kode juga disambut, lihat [panduan kontribusi](../../.github/CONTRIBUTING.md)
 
-<p align="center">⭐ Jika Mika menghemat waktu Anda, beri bintang — itu membantu lebih banyak orang menemukannya.</p>
+<p align="center"><a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star-card.id.dark.svg" /><img src="../media/readme/star-card.id.light.svg" width="640" alt="Jika Mika menghemat waktu Anda, beri bintang — itu membantu lebih banyak orang menemukannya." /></picture></a></p>
 
 ## Star History
 

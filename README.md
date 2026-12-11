@@ -8,7 +8,7 @@
 
 It operates apps, browses the web, runs code, makes images and videos, answers and places calls, and reads and writes your phone's data. It works on a hidden background screen, so you keep using your phone as usual.
 
-<a href="https://github.com/wangzan101/Mika/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/download.en.dark.svg" /><img src="docs/media/readme/download.en.light.svg" width="340" alt="Download APK" /></picture></a>
+<a href="https://github.com/wangzan101/Mika/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/download.en.dark.svg" /><img src="docs/media/readme/download.en.light.svg" height="102" alt="Download APK" /></picture></a>&nbsp;<a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/star.en.dark.svg" /><img src="docs/media/readme/star.en.light.svg" height="102" alt="Star" /></picture></a>
 
 <sub>Android 10+ · Open source and free · No server · No root</sub><br/>
 <sub><a href="#get-started-in-three-steps">Get started ↓</a> · <a href="docs/README.en.md">Docs</a></sub>
@@ -220,7 +220,7 @@ flowchart LR
 - **Report a problem**: [open an issue](https://github.com/wangzan101/Mika/issues/new/choose); About › Send feedback in the app can attach diagnostics
 - **Contribute**: the easiest start is adding usage knowledge for an app or website (plain text, no code needed); code contributions are welcome too, see the [contributing guide](.github/CONTRIBUTING.md)
 
-<p align="center">⭐ If Mika saves you time, give it a star — it helps more people find it.</p>
+<p align="center"><a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/star-card.en.dark.svg" /><img src="docs/media/readme/star-card.en.light.svg" width="640" alt="If Mika saves you time, give it a star — it helps more people find it." /></picture></a></p>
 
 ## Star History
 

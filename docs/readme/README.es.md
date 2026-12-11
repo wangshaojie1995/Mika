@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 09d2029a7abd -->
+<!-- translated-from: README.md @ ceef788e22ae -->
 
 <div align="center">
 
@@ -10,7 +10,7 @@
 
 Maneja apps, navega por la web, ejecuta código, crea imágenes y vídeos, contesta y hace llamadas, y lee y escribe los datos de tu móvil. Trabaja en una pantalla oculta en segundo plano, así que puedes seguir usando el móvil con normalidad.
 
-<a href="https://github.com/wangzan101/Mika/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.es.dark.svg" /><img src="../media/readme/download.es.light.svg" width="340" alt="Descargar APK" /></picture></a>
+<a href="https://github.com/wangzan101/Mika/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.es.dark.svg" /><img src="../media/readme/download.es.light.svg" height="102" alt="Descargar APK" /></picture></a>&nbsp;<a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star.es.dark.svg" /><img src="../media/readme/star.es.light.svg" height="102" alt="Star" /></picture></a>
 
 <sub>Android 10+ · Código abierto y gratis · Sin servidor · Sin root</sub><br/>
 <sub><a href="#empieza-en-tres-pasos">Empezar ↓</a> · <a href="../README.en.md">Documentación</a></sub>
@@ -213,7 +213,7 @@ flowchart LR
 - **Informa de un problema**: [abre un issue](https://github.com/wangzan101/Mika/issues/new/choose); en la app, Acerca de Mika › Enviar comentarios permite adjuntar información de diagnóstico
 - **Contribuye**: lo más fácil para empezar es añadir conocimiento de uso para una app o un sitio web (texto plano, sin programar); las contribuciones de código también son bienvenidas, consulta la [guía de contribución](../../.github/CONTRIBUTING.md)
 
-<p align="center">⭐ Si Mika te ahorra tiempo, dale una estrella: ayuda a que más gente lo encuentre.</p>
+<p align="center"><a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star-card.es.dark.svg" /><img src="../media/readme/star-card.es.light.svg" width="640" alt="Si Mika te ahorra tiempo, dale una estrella: ayuda a que más gente lo encuentre." /></picture></a></p>
 
 ## Star History
 

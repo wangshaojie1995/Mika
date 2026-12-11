@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 09d2029a7abd -->
+<!-- translated-from: README.md @ ceef788e22ae -->
 
 <div align="center">
 
@@ -10,7 +10,7 @@
 
 앱 조작, 웹 검색, 코드 실행, 이미지와 동영상 생성, 전화 받기와 걸기, 휴대폰 데이터 읽고 쓰기까지 해냅니다. 보이지 않는 백그라운드 화면에서 일하기 때문에, 그동안에도 휴대폰은 평소처럼 쓰면 됩니다.
 
-<a href="https://github.com/wangzan101/Mika/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.ko.dark.svg" /><img src="../media/readme/download.ko.light.svg" width="340" alt="APK 다운로드" /></picture></a>
+<a href="https://github.com/wangzan101/Mika/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.ko.dark.svg" /><img src="../media/readme/download.ko.light.svg" height="102" alt="APK 다운로드" /></picture></a>&nbsp;<a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star.ko.dark.svg" /><img src="../media/readme/star.ko.light.svg" height="102" alt="Star" /></picture></a>
 
 <sub>Android 10+ · 오픈 소스, 무료 · 서버 없음 · 루팅 불필요</sub><br/>
 <sub><a href="#3단계로-시작하기">시작하기 ↓</a> · <a href="../README.en.md">문서</a></sub>
@@ -213,7 +213,7 @@ flowchart LR
 - **문제 신고**: [Issue 열기](https://github.com/wangzan101/Mika/issues/new/choose). 앱의 Mika 정보 › 의견 보내기에서 진단 정보를 첨부할 수 있습니다
 - **기여하기**: 가장 쉬운 시작은 앱이나 사이트의 사용 지식을 보태는 것입니다(일반 텍스트라 코드를 몰라도 됩니다). 코드 기여도 환영합니다. [기여 가이드](../../.github/CONTRIBUTING.md)를 보세요
 
-<p align="center">⭐ Mika가 시간을 아껴 줬다면 Star를 눌러 주세요. 더 많은 사람이 Mika를 찾는 데 도움이 됩니다.</p>
+<p align="center"><a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star-card.ko.dark.svg" /><img src="../media/readme/star-card.ko.light.svg" width="640" alt="Mika가 시간을 아껴 줬다면 Star를 눌러 주세요. 더 많은 사람이 Mika를 찾는 데 도움이 됩니다." /></picture></a></p>
 
 ## Star History
 
