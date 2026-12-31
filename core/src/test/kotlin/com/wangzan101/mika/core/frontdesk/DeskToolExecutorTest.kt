@@ -459,4 +459,43 @@ class DeskToolExecutorTest {
         assertEquals(1, port.dispatched.size)
         assertTrue(port.steered.isEmpty() && port.answered.isEmpty() && port.cancelled.isEmpty() && port.withFiles.isEmpty())
     }
+
+    /** 有任务在等用户回答时派新任务(#1675):先退回问是不是回答,什么也不派;前台认定无关、同一句再派才放行。 */
+    @Test
+    fun dispatchWhileAQuestionWaitsIsCheckedOnceBeforeStartingNewWork() {
+        // 和 app 里一样,一条对话一直用同一个执行器
+        val desk = executor()
+        fun dispatch(words: String) = runBlocking { desk.execute(DeskTools.DISPATCH, args("words" to words, "title" to "新任务")) }
+        dispatch("查一下包裹到哪了")
+        port.states.getValue("t1").value = TaskState.WaitingInput("请提供运单号")
+        val held = dispatch("去二手 App 里找找")
+        assertEquals("waiting_for_answer", held.str("status"))
+        assertEquals("t1", held.str("task_id"))
+        assertEquals("请提供运单号", held.str("question"))
+        assertEquals(1, port.dispatched.size)
+
+        run(DeskTools.ANSWER, "task_id" to "t1", "words" to "去二手 App 里找找")
+        assertEquals(listOf("t1" to "去二手 App 里找找"), port.answered)
+
+        assertEquals("waiting_for_answer", dispatch("明天早上叫我起床").str("status"))
+        assertEquals("started", dispatch("明天早上叫我起床").str("status"))
+        assertEquals(2, port.dispatched.size)
+    }
+
+    @Test
+    fun dispatchDoesNotRepeatOwnerOnlyPrompts() {
+        dispatch("查一下包裹到哪了")
+        port.states.getValue("t1").value = TaskState.WaitingInput("private setting", ownerOnly = true)
+        val result = dispatch("明天早上叫我起床")
+        assertEquals("started", result.str("status"))
+        assertFalse(result.containsKey("question"))
+    }
+
+    /** 在跑的、等确认的任务都不是在等一句回答:照常派。 */
+    @Test
+    fun dispatchIsNotHeldWhenNoQuestionWaits() {
+        dispatch("查一下包裹到哪了")
+        port.states.getValue("t1").value = TaskState.Running(1, "")
+        assertEquals("started", dispatch("明天早上叫我起床").str("status"))
+    }
 }
