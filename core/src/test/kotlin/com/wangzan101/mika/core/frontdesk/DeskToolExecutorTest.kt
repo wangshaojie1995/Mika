@@ -483,6 +483,29 @@ class DeskToolExecutorTest {
     }
 
     @Test
+    fun theSameWordsMustBeCheckedAgainForANewQuestion() = runBlocking {
+        val desk = executor()
+        dispatch("预订会议室")
+        val state = port.states.getValue("t1")
+        val input = args("words" to "用默认的", "title" to "预订")
+        state.value = TaskState.WaitingInput("选哪个会议室？")
+        assertEquals("waiting_for_answer", desk.execute(DeskTools.DISPATCH, input).str("status"))
+        val answer = desk.execute(DeskTools.ANSWER, args("task_id" to "t1", "words" to "用默认的"))
+        assertEquals("ok", answer.str("status"))
+        state.value = TaskState.Running(1, "")
+        state.value = TaskState.WaitingInput("选哪个时间段？")
+        val next = desk.execute(DeskTools.DISPATCH, input)
+        assertEquals("waiting_for_answer", next.str("status"))
+        assertEquals("选哪个时间段？", next.str("question"))
+        // 新的一次提问即使字面完全相同，也不能沿用前一次的放行记录。
+        state.value = TaskState.Running(2, "")
+        state.value = TaskState.WaitingInput("选哪个时间段？")
+        assertEquals("waiting_for_answer", desk.execute(DeskTools.DISPATCH, input).str("status"))
+        assertEquals(1, port.dispatched.size)
+        assertEquals("started", desk.execute(DeskTools.DISPATCH, input).str("status"))
+    }
+
+    @Test
     fun dispatchDoesNotRepeatOwnerOnlyPrompts() {
         dispatch("查一下包裹到哪了")
         port.states.getValue("t1").value = TaskState.WaitingInput("private setting", ownerOnly = true)

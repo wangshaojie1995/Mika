@@ -46,8 +46,9 @@ class DeskToolExecutor(
     /** 查重和登记要连着做,否则同一句话并发派两次会都派出去。 */
     private val dispatching = Mutex()
 
-    /** 因为有问题在等回答而退回过一次的那一句;同一句再派就放行。 */
-    private var heldForAnswer: String? = null
+    /** 每次追问都会创建新的 WaitingInput。只有同一任务的同一次追问才放行重复派单。 */
+    private class HeldDispatch(val taskId: String, val question: TaskState.WaitingInput, val words: String)
+    private var heldForAnswer: HeldDispatch? = null
 
     suspend fun execute(name: String, args: JsonObject): JsonObject = when (name) {
         DeskTools.DISPATCH -> dispatch(args)
@@ -120,10 +121,13 @@ class DeskToolExecutor(
             ledger.find(words, since = now - DISPATCH_DEDUPE_MS)?.takeIf { isUnfinished(it.taskId) }?.let {
                 return@withLock buildJsonObject { put("status", "already_dispatched"); put("task_id", it.taskId) }
             }
-            waitingQuestion()?.takeIf { heldForAnswer != words }?.let { (id, question) ->
-                heldForAnswer = words
-                return@withLock buildJsonObject {
-                    put("status", "waiting_for_answer"); put("task_id", id); put("question", question); put("next", WAITING_HINT)
+            waitingQuestion()?.let { (id, question) ->
+                val previous = heldForAnswer
+                if (previous == null || previous.taskId != id || previous.question !== question || previous.words != words) {
+                    heldForAnswer = HeldDispatch(id, question, words)
+                    return@withLock buildJsonObject {
+                        put("status", "waiting_for_answer"); put("task_id", id); put("question", question.prompt); put("next", WAITING_HINT)
+                    }
                 }
             }
             heldForAnswer = null
@@ -199,10 +203,10 @@ class DeskToolExecutor(
     }
 
     /** 最近一件停下来等用户回答的任务和它的问题;没有为 null。 */
-    private fun waitingQuestion(): Pair<String, String>? = ledger.all().asReversed().firstNotNullOfOrNull { entry ->
+    private fun waitingQuestion(): Pair<String, TaskState.WaitingInput>? = ledger.all().asReversed().firstNotNullOfOrNull { entry ->
         (tasks.state(entry.taskId)?.value as? TaskState.WaitingInput)
             ?.takeUnless { it.ownerOnly }
-            ?.let { entry.taskId to it.prompt }
+            ?.let { entry.taskId to it }
     }
 
     private fun isUnfinished(taskId: String): Boolean = tasks.state(taskId)?.value?.let { it !is TaskState.Terminal } ?: false
