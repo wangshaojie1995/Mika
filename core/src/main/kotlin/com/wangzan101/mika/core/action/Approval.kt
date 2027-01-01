@@ -20,12 +20,15 @@ enum class ActionRisk { Read, Change, External, Irreversible, Unknown;
  * [ask] 不为空时是不在屏上、工具按这次的参数声明要问的一步(拨号、重置清空),询问时也先问用户,
  * 给用户看的就是它;同意只放行一字不差的这一步。
  */
-data class Risk(val level: ActionRisk, val payment: Boolean = false, val ask: ConfirmationRequest? = null) {
+data class Risk(
+    val level: ActionRisk, val payment: Boolean = false, val ask: ConfirmationRequest? = null,
+    val singleUse: Boolean = false,
+) {
     /**
      * 这类确认能不能「这次任务内同类都允许」:工具声明要问的([ask])、不花钱的一步都能(如拨号);
      * 只有花钱的照旧每次都问。放行按同类(动作、App、对象)分,换对象照旧问。
      */
-    val taskWide: Boolean get() = ask != null && !payment
+    val taskWide: Boolean get() = ask != null && !payment && !singleUse
 }
 
 /**

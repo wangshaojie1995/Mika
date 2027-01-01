@@ -123,6 +123,39 @@ class PaymentOnlyAskTest {
     ) = AgentLoop(m, toolDispatcher(s), "BASE", sink = sink, confirmations = ConfirmationGate(),
         approvals = approvals, confirmTimeoutMs = timeout, flags = flags, selfPackage = self)
 
+    @Test fun storeInstallationRequiresSeparateSingleUseConsent() = runTest {
+        val page = listOf(el("@e1", "button", "Install", listOf(0, 0, 500, 120)))
+        for (choice in listOf(ConfirmChoice.Once, ConfirmChoice.Deny)) {
+            val screen = Chat(app = "com.android.vending", page = page)
+            val agent = loop(FakeModel(OBSERVE, tap("@e1"), FINISH), screen)
+            val result = async { agent.run("open an existing app") }
+            advanceUntilIdle()
+            assertTrue(screen.taps.isEmpty())
+            assertEquals(false, (agent.state.value as TaskState.WaitingConfirmation).taskWide)
+            agent.answerConfirmation(choice)
+            result.await()
+            assertEquals(if (choice == ConfirmChoice.Once) listOf("@e1") else emptyList(), screen.taps)
+        }
+        val ordinary = Chat(page = page)
+        loop(FakeModel(OBSERVE, tap("@e1"), FINISH), ordinary).run("t")
+        assertEquals(listOf("@e1"), ordinary.taps)
+    }
+
+    @Test fun changedStorePageCannotUseEarlierConsent() = runTest {
+        val screen = Chat(app = "com.android.vending",
+            page = listOf(el("@e1", "button", "安装", listOf(0, 0, 500, 120))))
+        val model = FakeModel(OBSERVE, tap("@e1"), FINISH)
+        val agent = loop(model, screen)
+        val result = async { agent.run("check") }
+        advanceUntilIdle()
+        assertTrue(agent.state.value is TaskState.WaitingConfirmation)
+        screen.page = screen.page + el("@e2", "text", "Another app", listOf(0, 120, 500, 220))
+        agent.answerConfirmation(ConfirmChoice.Once)
+        result.await()
+        assertTrue(screen.taps.isEmpty())
+        assertEquals("confirmation_mismatch", model.result(2).s("error"))
+    }
+
     @Test fun sendsWithoutAskingAndAudits() = runTest {
         val s = Chat(); val sink = Events()
         val m = FakeModel(OBSERVE, tap("@e3"), FINISH)
