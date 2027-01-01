@@ -141,19 +141,42 @@ class PaymentOnlyAskTest {
         assertEquals(listOf("@e1"), ordinary.taps)
     }
 
+    @Test fun storeChecksUseTheSameButtonWithStableAndRawScreenRefs() = runTest {
+        // 端口把安装编号为 @e2，模型看到的 @e2 却是详情。两个点击都必须核对各自的目标。
+        val page = listOf(el("@e2", "button", "Install", listOf(0, 0, 500, 120)),
+            el("@e3", "button", "Details", listOf(0, 150, 500, 270)))
+        for (target in listOf("@e1", "@e2")) {
+            val screen = Chat(app = "com.android.vending", page = page)
+            val model = FakeModel(OBSERVE, tools(call("phone_tap", """{"ref":"$target","snapshotId":"p1"}""")), FINISH)
+            val agent = AgentLoop(model, toolDispatcher(screen, stableRefs = true), "BASE", confirmations = ConfirmationGate())
+            val result = async { agent.run("check") }
+            advanceUntilIdle()
+            assertEquals(target == "@e1", agent.state.value is TaskState.WaitingConfirmation)
+            if (target == "@e1") {
+                assertTrue(screen.taps.isEmpty())
+                agent.answerConfirmation(ConfirmChoice.Once)
+            }
+            result.await()
+            assertEquals(listOf(if (target == "@e1") "@e2" else "@e3"), screen.taps)
+        }
+    }
+
     @Test fun changedStorePageCannotUseEarlierConsent() = runTest {
-        val screen = Chat(app = "com.android.vending",
-            page = listOf(el("@e1", "button", "安装", listOf(0, 0, 500, 120))))
-        val model = FakeModel(OBSERVE, tap("@e1"), FINISH)
-        val agent = loop(model, screen)
-        val result = async { agent.run("check") }
-        advanceUntilIdle()
-        assertTrue(agent.state.value is TaskState.WaitingConfirmation)
-        screen.page = screen.page + el("@e2", "text", "Another app", listOf(0, 120, 500, 220))
-        agent.answerConfirmation(ConfirmChoice.Once)
-        result.await()
-        assertTrue(screen.taps.isEmpty())
-        assertEquals("confirmation_mismatch", model.result(2).s("error"))
+        for (stable in listOf(false, true)) {
+            val screen = Chat(app = "com.android.vending",
+                page = listOf(el("@e7", "button", "安装", listOf(0, 0, 500, 120))))
+            val install = if (stable) tools(call("phone_tap", """{"ref":"@e1","snapshotId":"p1"}""")) else tap("@e7")
+            val model = FakeModel(OBSERVE, install, FINISH)
+            val agent = AgentLoop(model, toolDispatcher(screen, stableRefs = stable), "BASE", confirmations = ConfirmationGate())
+            val result = async { agent.run("check") }
+            advanceUntilIdle()
+            assertTrue(agent.state.value is TaskState.WaitingConfirmation)
+            screen.page = screen.page + el("@e2", "text", "Another app", listOf(0, 120, 500, 220))
+            agent.answerConfirmation(ConfirmChoice.Once)
+            result.await()
+            assertTrue(screen.taps.isEmpty())
+            assertEquals("confirmation_mismatch", model.result(2).s("error"))
+        }
     }
 
     @Test fun sendsWithoutAskingAndAudits() = runTest {

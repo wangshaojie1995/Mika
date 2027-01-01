@@ -107,12 +107,12 @@ class ConfirmDecision(
         val hit = IrreversibleDetector.classify(target, checked, snap, fresh)
         val risk = risks.assess(verb, hit) { fresh ?: snap }
         // 可能已在商店内，或由别的应用跳入商店。允许打开商店不等于允许点安装。
-        val install = installRequest(verb, checked, snap) ?: installRequest(verb, checked, fresh)
+        val requested = installRequest(verb, checked, snap)
+        val current = if (verb == Verb.Tap) installRequest(verb, aim.portArgs(), fresh) else null
+        val install = requested ?: current
         if (install != null && !risk.payment) {
             // 授权等待期间页面可能换到了另一个应用。只允许原页、原按钮、单次点击。
-            if (fresh == null || snap == null || fresh.changedDuringRead || fresh.packageName != snap.packageName ||
-                fresh.elements != snap.elements || installRequest(verb, checked, fresh) != install
-            ) {
+            if (requested != current || !aim.samePage(fresh)) {
                 if (confirmations?.granted == install) confirmations.permitsExactly(install, origin.step)
                 return Decision.Mismatch(Irreversible(install.action, install.content),
                     "The store page changed. Read it again before asking for permission to install.")
